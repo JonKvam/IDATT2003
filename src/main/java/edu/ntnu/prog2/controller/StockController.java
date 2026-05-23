@@ -47,7 +47,7 @@ public class StockController {
         gameController.buyStock(stock.getSymbol(), quantity);
         app.showPopupMessage("Purchase successful", Alert.AlertType.INFORMATION);
       } catch (Exception ex) {
-        app.showPopupMessage("There was an error with the purchase", Alert.AlertType.ERROR);
+        app.showPopupMessage("You do not have the sufficient funds to proceed with this purchase", Alert.AlertType.ERROR);
       }
     });
 
@@ -109,7 +109,7 @@ public class StockController {
 
     stockView.getTotalCostLabel().setText("Total cost: $" + totalCost);
     stockView.getCommissionLabel().setText("Commission: $" + commission);
-    stockView.getRemainingMoneyLabel().setText("Remaining money: $" + remainingMoney);
+    stockView.getRemainingMoneyLabel().setText("Remaining balance: $" + remainingMoney);
 
   }
 }

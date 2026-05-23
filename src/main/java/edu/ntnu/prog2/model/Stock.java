@@ -1,6 +1,7 @@
 package edu.ntnu.prog2.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -114,9 +115,13 @@ public class Stock {
     if (prices.size() < 2) {
       return BigDecimal.ZERO;
     }
-    BigDecimal last = prices.getLast();
-    BigDecimal secondLast = prices.get(prices.size() - 2);
-    return  last.subtract(secondLast);
+    BigDecimal previousPrice = prices.get(prices.size() - 2);
+    BigDecimal currentPrice = prices.getLast();
+    return currentPrice
+            .subtract(previousPrice)
+            .divide(previousPrice, 4, RoundingMode.HALF_UP)
+            .multiply(BigDecimal.valueOf(100))
+            .setScale(2, RoundingMode.HALF_UP);
   }
 
   @Override

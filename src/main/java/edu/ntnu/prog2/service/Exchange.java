@@ -30,6 +30,7 @@ public class Exchange {
   private final Map<String, Stock> stockMap;
   private final Random random;
   private final List<Observer> observers = new ArrayList<>();
+  private final Map<String, Double> stockTrends = new HashMap<>();
 
   /**
    * Constructs a new exchange with a given name and list of stocks.
@@ -45,6 +46,7 @@ public class Exchange {
 
     for (Stock stock : stocks) {
       stockMap.put(stock.getSymbol(), stock);
+      stockTrends.put(stock.getSymbol(), 0.0);
     }
   }
 
@@ -215,11 +217,25 @@ public class Exchange {
     week++;
     for (Stock stock : stockMap.values()) {
       BigDecimal currentPrice = stock.getSalesPrice();
-      double changePercent = (random.nextDouble() - 0.48) * (random.nextDouble(0.05, 0.3));
+      double trend = stockTrends.get(stock.getSymbol());
+      trend += random.nextGaussian() * 0.002;
+
+      if (trend > 0.05) {
+        trend = 0.05;
+      }
+      if (trend < -0.05) {
+        trend = -0.05;
+      }
+
+      stockTrends.put(stock.getSymbol(), trend);
+      double changePercent = trend + random.nextGaussian() * 0.03;
+      if (random.nextDouble() < 0.05) {
+        changePercent = random.nextGaussian() * 0.15;
+      }
       BigDecimal changeFactor = BigDecimal.valueOf(1 + changePercent);
       BigDecimal newPrice = currentPrice.multiply(changeFactor).setScale(2, RoundingMode.HALF_UP);
-      if (newPrice.compareTo(BigDecimal.ONE) > 0) {
-        newPrice = newPrice.add(BigDecimal.ONE);
+      if (newPrice.compareTo(BigDecimal.ONE) < 0) {
+        newPrice = BigDecimal.ONE;
       }
       stock.addNewSalesPrice(newPrice);
     }
