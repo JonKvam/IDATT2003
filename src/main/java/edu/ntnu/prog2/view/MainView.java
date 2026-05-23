@@ -124,16 +124,6 @@ public class MainView extends StackPane implements Observer {
     Button nextWeekBtn = new Button("Next Week");
     nextWeekBtn.setOnAction(e -> controller.nextWeek());
 
-    Button buyBtn = new Button("Buy selected");
-    buyBtn.setOnAction(e -> {
-      Stock selectedStock = stockList.getSelectionModel().getSelectedItem();
-
-      if (selectedStock != null) {
-        controller.buyStock(selectedStock.getSymbol(), BigDecimal.ONE);
-      }
-      update();
-    });
-
     contentBox.getChildren().addAll(
             topMenu,
             weekLabel,
@@ -142,7 +132,6 @@ public class MainView extends StackPane implements Observer {
             filtering,
             stockList,
             performanceBox,
-            buyBtn,
             nextWeekBtn
     );
 
@@ -200,11 +189,11 @@ public class MainView extends StackPane implements Observer {
 
           String changeText;
           if (stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0) {
-            changeText = "+ " + stock.getLatestPriceChange();
+            changeText = "+ " + stock.getLatestPriceChange() + "%";
           } else if (stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0) {
-            changeText = " " + stock.getLatestPriceChange();
+            changeText = " " + stock.getLatestPriceChange() + "%";
           } else {
-            changeText = "0.00";
+            changeText = "0.00%";
           }
           Label changeTextLabel = new Label(changeText);
           changeTextLabel.setPrefWidth(100);

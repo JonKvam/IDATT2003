@@ -31,6 +31,7 @@ public class StockView extends VBox {
   private final Button decreaseBtn;
   private final Button maxBtn;
   private final Button minBtn;
+  private final NumberAxis yAxis;
 
   public StockView() {
     setSpacing(10);
@@ -46,18 +47,20 @@ public class StockView extends VBox {
 
     NumberAxis xAxis = new NumberAxis();
     xAxis.setLabel("Week");
-    NumberAxis yAxis = new NumberAxis();
+    yAxis = new NumberAxis();
     yAxis.setLabel("Price");
 
     priceChart = new LineChart<>(xAxis, yAxis);
     priceChart.setTitle("Price History");
     priceChart.setPrefSize(400, 300);
     priceChart.setAnimated(false);
+    priceChart.setHorizontalGridLinesVisible(false);
+    priceChart.setVerticalGridLinesVisible(false);
 
     buyStock = new Label();
     totalCostLabel = new Label("Total cost: $0");
     commissionLabel = new Label("Commission: $0");
-    remainingMoneyLabel = new Label("Remaining price: $0");
+    remainingMoneyLabel = new Label("Remaining balance: $0");
 
     increaseBtn = new Button("+");
     decreaseBtn = new Button("-");
@@ -106,6 +109,30 @@ public class StockView extends VBox {
       series.getData().add(new XYChart.Data<>(i + 1, stock.getHistoricalPrices().get(i)));
     }
     priceChart.getData().add(series);
+
+    double minPrice = stock.getLowestPrice().doubleValue();
+    double maxPrice = stock.getHighestPrice().doubleValue();
+    double range = maxPrice - minPrice;
+    double padding = Math.max(range * 0.1, 1);
+
+    double lowerBound = Math.max(0, Math.floor((minPrice - padding) / 10.0) * 10);
+    double upperBound = Math.ceil((maxPrice + padding) / 10.0) * 10;
+
+    yAxis.setAutoRanging(false);
+    yAxis.setLowerBound(lowerBound);
+    yAxis.setUpperBound(upperBound);
+
+    if (range < 10) {
+      yAxis.setTickUnit(1);
+    } else if (range < 50) {
+      yAxis.setTickUnit(5);
+    } else if (range < 100) {
+      yAxis.setTickUnit(10);
+    } else if (range < 500) {
+      yAxis.setTickUnit(50);
+    } else {
+      yAxis.setTickUnit(100);
+    }
   }
 
   public TextField getQuantityTextField() {
