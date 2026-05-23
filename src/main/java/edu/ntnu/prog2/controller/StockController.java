@@ -59,6 +59,7 @@ public class StockController {
       if (!newValue.matches("\\d*")) {
         stockView.getQuantityTextField().setText(newValue.replaceAll("\\D", ""));
       }
+      updatePurchaseInfo();
     });
 
     stockView.getIncreaseBtn().setOnAction(event -> {
@@ -66,6 +67,7 @@ public class StockController {
       int value = text.isEmpty() ? 0 : Integer.parseInt(text);
       value++;
       stockView.getQuantityTextField().setText(String.valueOf(value));
+      updatePurchaseInfo();
     });
 
     stockView.getDecreaseBtn().setOnAction(event -> {
@@ -75,15 +77,39 @@ public class StockController {
         value--;
       }
       stockView.getQuantityTextField().setText(String.valueOf(value));
+      updatePurchaseInfo();
     });
 
     stockView.getMaxBtn().setOnAction(event -> {
       BigDecimal maxShares = player.getMoney().divide(stock.getSalesPrice(), 0, RoundingMode.DOWN);
       stockView.getQuantityTextField().setText(String.valueOf(maxShares));
+      updatePurchaseInfo();
     });
 
     stockView.getMinBtn().setOnAction(event -> {
       stockView.getQuantityTextField().setText(String.valueOf(BigDecimal.ONE));
+      updatePurchaseInfo();
     });
+  }
+
+  private void updatePurchaseInfo() {
+    String text = stockView.getQuantityTextField().getText();
+
+    if (text == null || text.isEmpty()) {
+      stockView.getQuantityTextField().setText("Total cost: $0");
+      stockView.getCommissionLabel().setText("Commission: $0");
+      stockView.getRemainingMoneyLabel().setText("Remaining money: $" + player.getMoney().setScale(2, RoundingMode.HALF_UP));
+    }
+
+    BigDecimal quantity = new BigDecimal(text);
+    BigDecimal totalCost = stock.getSalesPrice().multiply(quantity).setScale(2, RoundingMode.HALF_UP);
+    BigDecimal commission = totalCost.multiply(new BigDecimal("0.005")).setScale(2, RoundingMode.HALF_UP);
+    BigDecimal totalPurchase = totalCost.add(commission).setScale(2, RoundingMode.HALF_UP);
+    BigDecimal remainingMoney = player.getMoney().subtract(totalPurchase).setScale(2, RoundingMode.HALF_UP);
+
+    stockView.getTotalCostLabel().setText("Total cost: $" + totalCost);
+    stockView.getCommissionLabel().setText("Commission: $" + commission);
+    stockView.getRemainingMoneyLabel().setText("Remaining money: $" + remainingMoney);
+
   }
 }

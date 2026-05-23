@@ -17,6 +17,9 @@ public class StockView extends VBox {
   private final Label highestPriceLabel;
   private final Label lowestPriceLabel;
   private final Label buyStock;
+  private final Label totalCostLabel;
+  private final Label commissionLabel;
+  private final Label remainingMoneyLabel;
   private final ListView<String> priceHistoryList;
   private final TextField quantityTextField;
   private final Button buyBtn;
@@ -40,6 +43,9 @@ public class StockView extends VBox {
     priceHistoryList = new ListView<>();
     priceHistoryList.setPrefWidth(300);
     buyStock = new Label();
+    totalCostLabel = new Label("Total cost: $0");
+    commissionLabel = new Label("Commission: $0");
+    remainingMoneyLabel = new Label("Remaining price: $0");
 
     increaseBtn = new Button("+");
     decreaseBtn = new Button("-");
@@ -65,6 +71,9 @@ public class StockView extends VBox {
             priceHistoryList,
             buyStock,
             quantityBox,
+            totalCostLabel,
+            commissionLabel,
+            remainingMoneyLabel,
             buyBtn,
             backBtn
     );
@@ -85,6 +94,18 @@ public class StockView extends VBox {
 
   public TextField getQuantityTextField() {
     return quantityTextField;
+  }
+
+  public Label getTotalCostLabel() {
+    return totalCostLabel;
+  }
+
+  public Label getCommissionLabel() {
+    return commissionLabel;
+  }
+
+  public Label getRemainingMoneyLabel() {
+    return remainingMoneyLabel;
   }
 
   public Button getBuyBtn() {
