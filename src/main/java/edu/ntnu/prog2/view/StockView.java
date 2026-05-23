@@ -3,6 +3,9 @@ package edu.ntnu.prog2.view;
 import edu.ntnu.prog2.model.Stock;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -20,7 +23,7 @@ public class StockView extends VBox {
   private final Label totalCostLabel;
   private final Label commissionLabel;
   private final Label remainingMoneyLabel;
-  private final ListView<String> priceHistoryList;
+  private final LineChart<Number, Number> priceChart;
   private final TextField quantityTextField;
   private final Button buyBtn;
   private final Button backBtn;
@@ -40,8 +43,17 @@ public class StockView extends VBox {
     currentPriceLabel = new Label();
     highestPriceLabel = new Label();
     lowestPriceLabel = new Label();
-    priceHistoryList = new ListView<>();
-    priceHistoryList.setPrefWidth(300);
+
+    NumberAxis xAxis = new NumberAxis();
+    xAxis.setLabel("Week");
+    NumberAxis yAxis = new NumberAxis();
+    yAxis.setLabel("Price");
+
+    priceChart = new LineChart<>(xAxis, yAxis);
+    priceChart.setTitle("Price History");
+    priceChart.setPrefSize(400, 300);
+    priceChart.setAnimated(false);
+
     buyStock = new Label();
     totalCostLabel = new Label("Total cost: $0");
     commissionLabel = new Label("Commission: $0");
@@ -68,7 +80,7 @@ public class StockView extends VBox {
             currentPriceLabel,
             highestPriceLabel,
             lowestPriceLabel,
-            priceHistoryList,
+            priceChart,
             buyStock,
             quantityBox,
             totalCostLabel,
@@ -86,10 +98,14 @@ public class StockView extends VBox {
     highestPriceLabel.setText("Highest price: $" + stock.getHighestPrice());
     lowestPriceLabel.setText("Lowest price: $" + stock.getLowestPrice());
     buyStock.setText("Buy shares in this stock");
-    priceHistoryList.getItems().clear();
+
+    priceChart.getData().clear();
+    XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    series.setName(stock.getSymbol());
     for (int i = 0; i < stock.getHistoricalPrices().size(); i++) {
-      priceHistoryList.getItems().add("Week " + (i + 1) + ": $" + stock.getHistoricalPrices().get(i));
+      series.getData().add(new XYChart.Data<>(i + 1, stock.getHistoricalPrices().get(i)));
     }
+    priceChart.getData().add(series);
   }
 
   public TextField getQuantityTextField() {
