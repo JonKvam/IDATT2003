@@ -1,16 +1,10 @@
 package edu.ntnu.prog2;
 
-import edu.ntnu.prog2.controller.GameController;
-import edu.ntnu.prog2.controller.PortfolioController;
-import edu.ntnu.prog2.controller.StockController;
-import edu.ntnu.prog2.controller.WelcomeController;
+import edu.ntnu.prog2.controller.*;
 import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.service.Exchange;
-import edu.ntnu.prog2.view.MainView;
-import edu.ntnu.prog2.view.PortfolioView;
-import edu.ntnu.prog2.view.StockView;
-import edu.ntnu.prog2.view.WelcomeView;
+import edu.ntnu.prog2.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -57,6 +51,12 @@ public class App extends Application {
     StockView stockView = new StockView();
     new StockController(stockView, stock, player, exchange, controller, this);
     scene.setRoot(stockView);
+  }
+
+  public void switchToGameOverView(Player player, Exchange exchange) {
+    GameOverView gameOverView = new GameOverView();
+    new GameOverController(gameOverView, player, exchange, this);
+    scene.setRoot(gameOverView);
   }
 
   public void showPopupMessage(String messageToShow, Alert.AlertType type) {

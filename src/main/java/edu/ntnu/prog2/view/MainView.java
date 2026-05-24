@@ -14,11 +14,9 @@ import javafx.geometry.Pos;
 
 import java.math.BigDecimal;
 import java.util.List;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import java.util.Optional;
+
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -124,6 +122,20 @@ public class MainView extends StackPane implements Observer {
     Button nextWeekBtn = new Button("Next Week");
     nextWeekBtn.setOnAction(e -> controller.nextWeek());
 
+    Button endGameBtn = new Button("End Game");
+    endGameBtn.setOnAction(e -> {
+      Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+      alert.setTitle("End game");
+      alert.setHeaderText("Are you sure you want to end the game?");
+      alert.setContentText("All shares will be sold at the current market price and the game will end");
+      Optional<ButtonType> result = alert.showAndWait();
+
+      if (result.isPresent() && result.get() == ButtonType.OK) {
+        controller.sellAllShares();
+        app.switchToGameOverView(player, exchange);
+      }
+    });
+
     contentBox.getChildren().addAll(
             topMenu,
             weekLabel,
@@ -132,7 +144,8 @@ public class MainView extends StackPane implements Observer {
             filtering,
             stockList,
             performanceBox,
-            nextWeekBtn
+            nextWeekBtn,
+            endGameBtn
     );
 
     overlayPane = new StackPane();
