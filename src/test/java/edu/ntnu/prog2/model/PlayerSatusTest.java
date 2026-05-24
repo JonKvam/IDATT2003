@@ -5,10 +5,7 @@ import edu.ntnu.prog2.service.Sale;
 import edu.ntnu.prog2.service.TransactionArchive;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerSatusTest {
