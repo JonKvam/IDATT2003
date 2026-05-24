@@ -170,8 +170,10 @@ public class Exchange {
 
     Stock stock = getStock(symbol);
     BigDecimal totalPrice = stock.getSalesPrice().multiply(quantity);
+    BigDecimal commission = totalPrice.multiply(new BigDecimal("0.005"));
+    BigDecimal totalCost = totalPrice.add(commission);
 
-    if (player.getMoney().compareTo(totalPrice) < 0) {
+    if (player.getMoney().compareTo(totalCost) < 0) {
       throw new IllegalArgumentException("Insufficient money");
     }
 

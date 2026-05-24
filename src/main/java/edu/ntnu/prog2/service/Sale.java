@@ -1,6 +1,6 @@
 package edu.ntnu.prog2.service;
 
-import edu.ntnu.prog2.calculator.PurchaseCalculator;
+import edu.ntnu.prog2.calculator.SaleCalculator;
 import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Share;
 import edu.ntnu.prog2.model.Transaction;
@@ -14,7 +14,7 @@ import edu.ntnu.prog2.model.Transaction;
  */
 public class Sale extends Transaction {
   public Sale(Share share, int week) {
-    super(share, week, new PurchaseCalculator(share));
+    super(share, week, new SaleCalculator(share));
   }
   
   /**
@@ -25,6 +25,7 @@ public class Sale extends Transaction {
   @Override
   public void commit(Player player) {
     validateCommit(player);
+    setCommitted(true);
     player.addMoney(calculator.calculateTotal());
     player.getPortfolio().removeShare(getShare());
     player.getTransactionArchive().addTransaction(this);
