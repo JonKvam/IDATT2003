@@ -81,7 +81,9 @@ public class StockController {
     });
 
     stockView.getMaxBtn().setOnAction(event -> {
-      BigDecimal maxShares = player.getMoney().divide(stock.getSalesPrice(), 0, RoundingMode.DOWN);
+      BigDecimal commissionRate = new BigDecimal("1.005");
+      BigDecimal pricePerShare = stock.getSalesPrice().multiply(commissionRate);
+      BigDecimal maxShares = player.getMoney().divide(pricePerShare, 0, RoundingMode.DOWN);
       stockView.getQuantityTextField().setText(String.valueOf(maxShares));
       updatePurchaseInfo();
     });

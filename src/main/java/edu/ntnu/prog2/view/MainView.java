@@ -177,15 +177,18 @@ public class MainView extends StackPane implements Observer {
           });
           HBox cellBox = new HBox(20);
           cellBox.setAlignment(Pos.CENTER_LEFT);
+
           Label symbolLabel = new Label(stock.getSymbol());
           symbolLabel.setPrefWidth(symbolWidth);
           symbolLabel.setAlignment(Pos.CENTER_LEFT);
+
           Label companyLabel = new Label(stock.getCompany());
           companyLabel.setPrefWidth(companyWidth);
-          symbolLabel.setAlignment(Pos.CENTER_LEFT);
+          companyLabel.setAlignment(Pos.CENTER_LEFT);
+
           Label priceLabel = new Label(stock.getSalesPrice().toString());
           priceLabel.setPrefWidth(priceWidth);
-          symbolLabel.setAlignment(Pos.CENTER_LEFT);
+          priceLabel.setAlignment(Pos.CENTER_LEFT);
 
           String changeText;
           if (stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0) {

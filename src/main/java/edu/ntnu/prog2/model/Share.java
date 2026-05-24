@@ -59,6 +59,9 @@ public class Share {
   @Override
   public String toString() {
 
-    return stock.getSymbol() + " - Quantity: " + quantity + " - Bought at: $" + purchasePrice;
+    return stock.getSymbol()
+            + " - Quantity: " + quantity
+            + " - Bought at: $" + purchasePrice
+            + " - current: $" + stock.getSalesPrice();
   }
 }
