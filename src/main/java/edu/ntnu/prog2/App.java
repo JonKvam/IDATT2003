@@ -47,10 +47,10 @@ public class App extends Application {
     scene.setRoot(portfolioView);
   }
 
-  public void switchToStockView(Stock stock, GameController controller, Player player, Exchange exchange) {
-    StockView stockView = new StockView();
-    new StockController(stockView, stock, player, exchange, controller, this);
-    scene.setRoot(stockView);
+  public void switchToTransactionView(GameController controller, Player player, Exchange exchange) {
+    TransactionView transactionView = new TransactionView();
+    new TransactionController(transactionView, player, exchange, controller, this);
+    scene.setRoot(transactionView);
   }
 
   public void switchToGameOverView(Player player, Exchange exchange) {

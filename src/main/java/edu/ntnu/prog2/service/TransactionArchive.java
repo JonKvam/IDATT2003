@@ -56,6 +56,15 @@ public class TransactionArchive {
   }
 
   /**
+   * Method for getting all the transactions.
+   *
+   * @return all transactions
+   */
+  public List<Transaction> getAllTransactions() {
+    return new ArrayList<>(transactions);
+  }
+
+  /**
    * Collects all purchases in a specific week to a list.
    *
    * @param week specific week to search for purchases
