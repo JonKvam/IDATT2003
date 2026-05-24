@@ -109,19 +109,19 @@ public class PortfolioView extends VBox {
           cellBox.setAlignment(Pos.CENTER_LEFT);
 
           Label symbolLabel = new Label(share.getStock().getSymbol());
-          symbolLabel.setPrefWidth(80);
+          symbolLabel.setPrefWidth(40);
           symbolLabel.setAlignment(Pos.CENTER_LEFT);
 
           Label quantityLabel = new Label("quantity: " + share.getQuantity().toString());
-          quantityLabel.setPrefWidth(100);
+          quantityLabel.setPrefWidth(40);
           quantityLabel.setAlignment(Pos.CENTER_LEFT);
 
           Label buyPriceLabel = new Label("Bought at: $" + share.getPurchasePrice());
-          buyPriceLabel.setPrefWidth(120);
+          buyPriceLabel.setPrefWidth(40);
           buyPriceLabel.setAlignment(Pos.CENTER_LEFT);
 
           Label currentPriceLabel = new Label("current sale price: $" + share.getStock().getSalesPrice());
-          currentPriceLabel.setPrefWidth(120);
+          currentPriceLabel.setPrefWidth(40);
           currentPriceLabel.setAlignment(Pos.CENTER_LEFT);
 
           Region spacer1 = new Region();

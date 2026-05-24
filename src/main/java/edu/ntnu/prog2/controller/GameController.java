@@ -5,6 +5,8 @@ import edu.ntnu.prog2.model.Share;
 import edu.ntnu.prog2.model.Transaction;
 import edu.ntnu.prog2.service.Exchange;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Controls possible actions for player.
@@ -63,5 +65,13 @@ public class GameController {
    */
   public void nextWeek() {
     exchange.advance();
+  }
+
+  public void sellAllShares() {
+    List<Share> shares = new ArrayList<>(player.getPortfolio().getShares());
+    for (Share share : shares) {
+      Transaction transaction = exchange.sell(share, player);
+      transaction.commit(player);
+    }
   }
 }

@@ -58,6 +58,15 @@ public class Player {
   }
 
   /**
+   * Get() method for starting money.
+   *
+   * @return starting money as a BigDecimal
+   */
+  public BigDecimal getStartingMoney() {
+    return startingMoney;
+  }
+
+  /**
    * Get() method for money.
    *
    * @return balance of player as BigDecimal.
