@@ -67,8 +67,12 @@ public class PortfolioController {
       refresh();
     });
 
-    view.getBackBtn().setOnAction(e -> {
+    view.getExchangeBtn().setOnAction(e -> {
       app.switchToMainView(gameController, player, exchange);
+    });
+
+    view.getTransactionBtn().setOnAction(e -> {
+      app.switchToTransactionView(gameController, player, exchange);
     });
   }
 

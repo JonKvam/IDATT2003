@@ -3,13 +3,8 @@ package edu.ntnu.prog2.view;
 import edu.ntnu.prog2.model.Share;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 public class PortfolioView extends VBox {
@@ -20,14 +15,17 @@ public class PortfolioView extends VBox {
   private Button sellBtn;
   private Button backBtn;
   private TextField sellQuantityField;
+  private final Button exchangeBtn;
+  private final Button transactionBtn;
+  private final Button portfolioBtn;
 
   public  PortfolioView() {
     setSpacing(10);
     setPadding(new Insets(30));
 
-    Button exchangeBtn =  new Button(" Stock Exchange");
-    Button transactionBtn =  new Button(" Stock Transaction");
-    Button portfolioBtn =  new Button(" Stock Portfolio");
+    exchangeBtn =  new Button(" Stock Exchange");
+    transactionBtn =  new Button(" Stock Transaction");
+    portfolioBtn =  new Button(" Stock Portfolio");
 
     HBox topMenu = new HBox(20);
 
@@ -47,23 +45,35 @@ public class PortfolioView extends VBox {
 
     sellBtn = new Button("Sell selected");
 
+    HBox listHeader = new HBox(20);
+    listHeader.setAlignment(Pos.CENTER_LEFT);
+
+    Label stockHeader = new Label("Stock");
+    stockHeader.setPrefWidth(350);
+
+    Label quantityHeader = new Label("Quantity");
+    quantityHeader.setPrefWidth(350);
+
+    Label buyHeader = new Label("Buy price");
+    buyHeader.setPrefWidth(350);
+
+    Label currentHeader = new Label("Current price");
+    currentHeader.setPrefWidth(350);
+
+    listHeader.getChildren().addAll(stockHeader, quantityHeader, buyHeader, currentHeader);
+
     VBox centerBox = new VBox(20);
     centerBox.getChildren().addAll(
             moneyLabel,
             netWorthLabel,
             weekLabel,
+            listHeader,
             portfolioList,
             sellQuantityField,
             sellBtn
     );
 
-    backBtn = new Button("Back");
-
-    HBox bottomBox = new HBox();
-    bottomBox.setAlignment(Pos.CENTER_LEFT);
-    bottomBox.getChildren().addAll(backBtn);
-
-    getChildren().addAll(topMenu, centerBox, bottomBox);
+    getChildren().addAll(topMenu, centerBox);
   }
 
   public ListView<Share> getPortfolioList() {
@@ -90,8 +100,16 @@ public class PortfolioView extends VBox {
     return sellBtn;
   }
 
-  public Button getBackBtn() {
-    return backBtn;
+  public Button getExchangeBtn() {
+    return exchangeBtn;
+  }
+
+  public Button getTransactionBtn() {
+    return transactionBtn;
+  }
+
+  public Button getPortfolioBtn() {
+    return portfolioBtn;
   }
 
   private void setupPortfolioListCellFactory(ListView<Share> listView) {
@@ -109,31 +127,30 @@ public class PortfolioView extends VBox {
           cellBox.setAlignment(Pos.CENTER_LEFT);
 
           Label symbolLabel = new Label(share.getStock().getSymbol());
-          symbolLabel.setPrefWidth(40);
           symbolLabel.setAlignment(Pos.CENTER_LEFT);
+          symbolLabel.setPrefWidth(350);
 
-          Label quantityLabel = new Label("quantity: " + share.getQuantity().toString());
-          quantityLabel.setPrefWidth(40);
+          Label quantityLabel = new Label(share.getQuantity().toString());
           quantityLabel.setAlignment(Pos.CENTER_LEFT);
+          quantityLabel.setPrefWidth(350);
 
-          Label buyPriceLabel = new Label("Bought at: $" + share.getPurchasePrice());
-          buyPriceLabel.setPrefWidth(40);
+          Label buyPriceLabel = new Label("$" + share.getPurchasePrice());
           buyPriceLabel.setAlignment(Pos.CENTER_LEFT);
+          buyPriceLabel.setPrefWidth(350);
 
-          Label currentPriceLabel = new Label("current sale price: $" + share.getStock().getSalesPrice());
-          currentPriceLabel.setPrefWidth(40);
+          Label currentPriceLabel = new Label("$" + share.getStock().getSalesPrice());
           currentPriceLabel.setAlignment(Pos.CENTER_LEFT);
+          currentPriceLabel.setPrefWidth(320);
 
-          Region spacer1 = new Region();
-          Region spacer2 = new Region();
-          Region spacer3 = new Region();
+          cellBox.getChildren().addAll(
+                  symbolLabel,
+                  quantityLabel,
+                  buyPriceLabel,
+                  currentPriceLabel
+          );
 
-          HBox.setHgrow(spacer1, Priority.ALWAYS);
-          HBox.setHgrow(spacer2, Priority.ALWAYS);
-          HBox.setHgrow(spacer3, Priority.ALWAYS);
-
-          cellBox.getChildren().addAll(symbolLabel, spacer1, quantityLabel, spacer2, buyPriceLabel, spacer3, currentPriceLabel);
           setGraphic(cellBox);
+          setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         }
     });
   }
