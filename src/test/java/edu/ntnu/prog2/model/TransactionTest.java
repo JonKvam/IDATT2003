@@ -56,7 +56,7 @@ class TransactionTest {
   }
 
   @Test
-  void constructorStoresValuesAndStartsUncommitted() {
+  void testConstructorStoresValuesAndStartsUncommitted() {
     assertEquals(share, transaction.getShare());
     assertEquals(3, transaction.getWeek());
     assertEquals(calculator, transaction.getCalculator());
@@ -64,42 +64,42 @@ class TransactionTest {
   }
 
   @Test
-  void constructorThrowsExceptionWhenShareIsNull() {
+  void testConstructorThrowsExceptionWhenShareIsNull() {
     IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
         () -> new TestTransaction(null, 3, calculator));
     assertEquals("share cannot be null", exception.getMessage());
   }
 
   @Test
-  void constructorThrowsExceptionWhenCalculatorIsNull() {
+  void testConstructorThrowsExceptionWhenCalculatorIsNull() {
     IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
         () -> new TestTransaction(share, 3, null));
     assertEquals("calculator cannot be null", exception.getMessage());
   }
 
   @Test
-  void constructorThrowsExceptionWhenWeekIsLessThanOne() {
+  void testConstructorThrowsExceptionWhenWeekIsLessThanOne() {
     IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
         () -> new TestTransaction(share, 0, calculator));
     assertEquals("Week cannot be less than 1", exception.getMessage());
   }
 
   @Test
-  void commitMarksTransactionAsCommitted() {
+  void testCommitMarksTransactionAsCommitted() {
     Player player = new Player("Nicolai", new BigDecimal("1000"), new BigDecimal("1000"));
     transaction.commit(player);
     assertTrue(transaction.isCommitted());
   }
 
   @Test
-  void commitThrowsExceptionWhenPlayerIsNull() {
+  void testCommitThrowsExceptionWhenPlayerIsNull() {
     IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
         () -> transaction.commit(null));
     assertEquals("player cannot be null", exception.getMessage());
   }
 
   @Test
-  void commitThrowsExceptionWhenTransactionAlreadyCommitted() {
+  void testCommitThrowsExceptionWhenTransactionAlreadyCommitted() {
     Player player = new Player("Nicolai", new BigDecimal("1000"), new BigDecimal("1000"));
     transaction.commit(player);
     IllegalStateException exception = assertThrows(IllegalStateException.class,

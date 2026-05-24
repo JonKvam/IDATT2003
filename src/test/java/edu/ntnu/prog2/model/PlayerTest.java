@@ -67,14 +67,14 @@ class PlayerTest {
   }
 
   @Test
-  void getPortfolio() {
+  void testGetPortfolio() {
     testPlayer.getPortfolio().addShare(share1);
     testPlayer.getPortfolio().addShare(share2);
     assertEquals(List.of(share1, share2), testPlayer.getPortfolio().getShares());
   }
 
   @Test
-  void getTransactionArchive() {
+  void gtestGetTransactionArchive() {
     testPlayer.getTransactionArchive().addTransaction(purchase1);
     testPlayer.getTransactionArchive().addTransaction(purchase2);
     testPlayer.getTransactionArchive().addTransaction(sale1);
