@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  */
 public class Share {
   private final Stock stock;
-  private final BigDecimal quantity;
+  private BigDecimal quantity;
   private final BigDecimal purchasePrice;
 
   /**
@@ -54,6 +54,20 @@ public class Share {
    */
   public BigDecimal getPurchasePrice() {
     return purchasePrice;
+  }
+
+  /**
+   * Set-method for quantity of shares.
+   *
+   * @param quantity of shares
+   */
+  public void setQuantity(BigDecimal quantity) {
+    if (quantity == null || quantity.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException(
+              "quantity cannot be negative"
+      );
+    }
+    this.quantity = quantity;
   }
 
   @Override

@@ -40,10 +40,10 @@ public class SellStockView extends VBox {
     setAlignment(Pos.TOP_CENTER);
     getStyleClass().add("stock-view");
 
-    symbolLabel = new Label("Symbol");
-    companyLabel = new Label("Company");
-    currentPriceLabel = new Label("Current Price");
-    ownedSharesLabel = new Label("Owned Shares");
+    symbolLabel = new Label("Symbol: ");
+    companyLabel = new Label("Company: ");
+    currentPriceLabel = new Label("Current Price: ");
+    ownedSharesLabel = new Label("Owned Shares: ");
 
     NumberAxis xAxis = new NumberAxis();
     xAxis.setLabel("Week");
@@ -92,8 +92,8 @@ public class SellStockView extends VBox {
   }
 
   public void setShareInfo(Share share) {
-    symbolLabel.setText("Symbol" + share.getStock().getSymbol());
-    companyLabel.setText("Company" + share.getStock().getCompany());
+    symbolLabel.setText("Symbol: " + share.getStock().getSymbol());
+    companyLabel.setText("Company: " + share.getStock().getCompany());
     currentPriceLabel.setText("Current price: $" + share.getStock().getSalesPrice());
     ownedSharesLabel.setText("Owned shares: " + share.getQuantity());
 

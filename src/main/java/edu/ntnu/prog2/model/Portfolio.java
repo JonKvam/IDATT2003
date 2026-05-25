@@ -112,6 +112,40 @@ public class Portfolio {
   }
 
   /**
+   * Reduces the quantity of a share in the portfolio.
+   *
+   * @param share the share which is getting reduced
+   * @param amount the quantity to subtract from the owned shares
+   */
+  public void reduceShareQuantity(Share share, BigDecimal amount) {
+    validateShare(share);
+
+    Share portfolioShare = shares.stream()
+            .filter(s -> s.getStock().equals(share.getStock()))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("share does not exist in portfolio")
+            );
+
+    if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException("amount must be positive");
+    }
+
+    BigDecimal remaining = portfolioShare.getQuantity().subtract(amount);
+
+    if (remaining.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException("cannot sell more than owned");
+    }
+
+    if (remaining.compareTo(BigDecimal.ZERO) == 0) {
+      shares.remove(portfolioShare);
+    } else {
+      portfolioShare.setQuantity(remaining);
+    }
+
+    notifyObservers();
+  }
+
+  /**
    * Method to be used in Portfolio-class to check that a share is not null.
    *
    * @param share a share to be validated

@@ -52,20 +52,18 @@ public class SellStockController {
           return;
         }
 
-        if (quantity.compareTo(share.getQuantity()) == 0) {
-          gameController.sellShare(share);
-        } else {
-          BigDecimal remainingQuantity = share.getQuantity().subtract(quantity);
-          player.getPortfolio().removeShare(share);
-          Share soldShare = new Share(share.getStock(), quantity, share.getPurchasePrice());
-          gameController.sellShare(soldShare);
-          Share remainingShare = new Share(share.getStock(), remainingQuantity, share.getPurchasePrice());
-          player.getPortfolio().addShare(remainingShare);
-        }
+        Share soldShare = new Share(share.getStock(), quantity, share.getPurchasePrice());
+
+        gameController.sellShare(soldShare);
         app.showPopupMessage("Sale successful", Alert.AlertType.INFORMATION);
         app.switchToPortfolioView(gameController, player, exchange);
       } catch (Exception ex) {
-        app.showPopupMessage("Invalid quantity", Alert.AlertType.ERROR);
+        ex.printStackTrace();
+
+        app.showPopupMessage(
+                ex.getMessage(),
+                Alert.AlertType.ERROR
+        );
       }
     });
 
@@ -115,14 +113,15 @@ public class SellStockController {
     String text = sellStockView.getQuantityTextField().getText();
 
     if (text == null || text.isEmpty()) {
-      sellStockView.getQuantityTextField().setText("Gross value: $0");
+      sellStockView.getGrossValueLabel().setText("Gross value: $0");
       sellStockView.getCommissionLabel().setText("Commission: $0");
       sellStockView.getNetValueLabel().setText("Net value: $0");
+      return;
     }
 
     BigDecimal quantity = new BigDecimal(text);
     BigDecimal grossValue = share.getStock().getSalesPrice().multiply(quantity).setScale(2, BigDecimal.ROUND_HALF_UP);
-    BigDecimal commission = grossValue.multiply(new BigDecimal("0.01").setScale(2, BigDecimal.ROUND_HALF_UP));
+    BigDecimal commission = grossValue.multiply(new BigDecimal("0.01")).setScale(2, BigDecimal.ROUND_HALF_UP);
     BigDecimal netValue = grossValue.subtract(commission).setScale(2, BigDecimal.ROUND_HALF_UP);
 
     sellStockView.getGrossValueLabel().setText("Gross value: $" + grossValue);
