@@ -28,6 +28,7 @@ public class TransactionController {
     this.app = app;
 
     setupView();
+    view.initializeTransactionList();
     setupActions();
   }
 
