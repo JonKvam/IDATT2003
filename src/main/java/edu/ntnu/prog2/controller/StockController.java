@@ -46,6 +46,7 @@ public class StockController {
         BigDecimal quantity = new BigDecimal(stockView.getQuantityTextField().getText());
         gameController.buyStock(stock.getSymbol(), quantity);
         app.showPopupMessage("Purchase successful", Alert.AlertType.INFORMATION);
+        app.switchToMainView(gameController, player, exchange);
       } catch (Exception ex) {
         app.showPopupMessage("You do not have the sufficient funds to proceed with this purchase", Alert.AlertType.ERROR);
       }

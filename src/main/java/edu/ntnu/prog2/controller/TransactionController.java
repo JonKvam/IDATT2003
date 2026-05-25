@@ -30,8 +30,8 @@ public class TransactionController {
   }
 
   private void setupView() {
-    view.getMoneyLabel().setText("Money: " + player.getMoney());
-    view.getNetWorthLabel().setText("Net Worth: " + player.getNetWorth());
+    view.getMoneyLabel().setText("Money: $" + player.getMoney());
+    view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth());
     view.getWeekLabel().setText("Week: " + exchange.getWeek());
     view.getTransactionList().getItems().setAll(player.getTransactionArchive().getAllTransactions());
   }

@@ -60,6 +60,9 @@ public class SaleCalculator implements TransactionCalculator {
     BigDecimal commission = calculateCommission();
     BigDecimal purchaseCost = purchasePrice.multiply(quantity);
     BigDecimal profit = gross.subtract(commission).subtract(purchaseCost);
+    if (profit.compareTo(BigDecimal.ZERO) <= 0) {
+      return BigDecimal.ZERO;
+    }
     BigDecimal taxRate = new BigDecimal("0.3");
 
     return profit.multiply(taxRate);

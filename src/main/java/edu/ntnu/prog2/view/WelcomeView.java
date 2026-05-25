@@ -1,10 +1,9 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.App;
-import edu.ntnu.prog2.controller.WelcomeController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -12,6 +11,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 public class WelcomeView extends VBox {
 
@@ -22,6 +25,7 @@ public class WelcomeView extends VBox {
   private final Label nameLabel;
   private final Label startCapitalLabel;
   private final Label headerLabel;
+  private final CheckBox useDefaultFileCheckBox;
 
   private File selectedFile;
 
@@ -46,7 +50,33 @@ public class WelcomeView extends VBox {
     startCapital.setMaxWidth(400);
 
     Button chooseFileBtn = new  Button("Choose File");
+    useDefaultFileCheckBox = new CheckBox("Use default file");
+
     selectedFileLabel = new  Label("No File selected");
+
+    useDefaultFileCheckBox.setOnAction(e -> {
+      if (!useDefaultFileCheckBox.isSelected()) {
+        selectedFile = null;
+        selectedFileLabel.setText("No file selected");
+        return;
+      }
+
+      try {
+        InputStream inputStream = getClass().getResourceAsStream("/sp500.csv");
+        if (inputStream == null) {
+          selectedFileLabel.setText("Could not find any file");
+        }
+
+        File tempFile = File.createTempFile("sp500", ".csv");
+        tempFile.deleteOnExit();
+
+        Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        selectedFile = tempFile;
+        selectedFileLabel.setText("using built in S&P500 stock list");
+      } catch (IOException ex) {
+        selectedFileLabel.setText("Error loading stock file");
+      }
+    });
 
     chooseFileBtn.setOnAction(e -> {
       FileChooser fileChooser = new FileChooser();
@@ -64,7 +94,16 @@ public class WelcomeView extends VBox {
 
     startGameBtn = new Button("Start Game");
 
-    getChildren().addAll(headerLabel, nameLabel, nameField, startCapitalLabel, startCapital, chooseFileBtn, selectedFileLabel, startGameBtn);
+    getChildren().addAll(
+            headerLabel,
+            nameLabel,
+            nameField,
+            startCapitalLabel,
+            startCapital,
+            useDefaultFileCheckBox,
+            chooseFileBtn,
+            selectedFileLabel,
+            startGameBtn);
 
   }
 
@@ -78,6 +117,10 @@ public class WelcomeView extends VBox {
 
   public File getSelectedFile() {
     return selectedFile;
+  }
+
+  public void setSelectedFile(File file) {
+    this.selectedFile = file;
   }
 
   public void setStartGameBtnOnAction(
