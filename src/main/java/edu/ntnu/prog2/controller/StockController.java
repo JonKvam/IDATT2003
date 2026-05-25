@@ -44,6 +44,10 @@ public class StockController {
     stockView.getBuyBtn().setOnAction(event -> {
       try {
         BigDecimal quantity = new BigDecimal(stockView.getQuantityTextField().getText());
+        if (quantity.compareTo(BigDecimal.ZERO) <= 0) {
+          app.showPopupMessage("You must buy atleast 1 share", Alert.AlertType.ERROR);
+          return;
+        }
         gameController.buyStock(stock.getSymbol(), quantity);
         app.showPopupMessage("Purchase successful", Alert.AlertType.INFORMATION);
         app.switchToMainView(gameController, player, exchange);

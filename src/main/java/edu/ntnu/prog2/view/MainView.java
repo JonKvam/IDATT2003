@@ -13,6 +13,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
 
@@ -290,10 +291,10 @@ public class MainView extends StackPane implements Observer {
 
   @Override
   public void update() {
-    moneyLabel.setText("Money: $" + player.getMoney());
+    moneyLabel.setText("Money: $" + player.getMoney().setScale(2, RoundingMode.DOWN));
     weekLabel.setText("Week: " + exchange.getWeek());
     updateStockList();
-    bestPerformingStockList.getItems().setAll(exchange.getGainers(9));
-    worstPerformingStockList.getItems().setAll(exchange.getLosers(9));
+    bestPerformingStockList.getItems().setAll(exchange.getGainers(10));
+    worstPerformingStockList.getItems().setAll(exchange.getLosers(10));
   }
 }

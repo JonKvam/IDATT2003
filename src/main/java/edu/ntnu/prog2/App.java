@@ -42,7 +42,7 @@ public class App extends Application {
   }
 
   public void switchToPortfolioView(GameController controller, Player player, Exchange exchange) {
-    PortfolioView portfolioView = new PortfolioView();
+    PortfolioView portfolioView = new PortfolioView(this, controller, player, exchange);
     new PortfolioController(portfolioView, player, exchange, controller, this);
     scene.setRoot(portfolioView);
   }
