@@ -44,17 +44,29 @@ public class WelcomeController {
   private void setupViewActions() {
 
     welcomeView.setStartGameBtnOnAction(e -> {
-      try {
-        String playerName = welcomeView.getPlayerName();
-        String startCapitalText = welcomeView.getStartCapital();
+      String playerName = welcomeView.getPlayerName();
+      String startCapitalText = welcomeView.getStartCapital();
 
-        if (welcomeView.getSelectedFile() == null) {
-          app.showPopupMessage("Please select a CSV file or choose the trading file", AlertType.ERROR);
+      if (welcomeView.getSelectedFile() == null) {
+        app.showPopupMessage("Please select a CSV file or choose the trading file", AlertType.ERROR);
+        return;
+      }
+
+      BigDecimal startCapital;
+
+      try {
+        startCapital = new BigDecimal(startCapitalText);
+
+        if (startCapital.compareTo(BigDecimal.ZERO) <= 0) {
+          app.showPopupMessage("Start capital must be grater than 0", AlertType.ERROR);
           return;
         }
+      } catch (NumberFormatException ex) {
+        app.showPopupMessage("Start capital must be a valid number", AlertType.ERROR);
+        return;
+      }
 
-        BigDecimal startCapital = new BigDecimal(startCapitalText);
-
+      try {
         List<Stock> stocks = StockFileReader.readStocksFromFile(
                 welcomeView.getSelectedFile().getAbsolutePath()
         );
@@ -63,11 +75,8 @@ public class WelcomeController {
         Exchange exchange = new Exchange("Stock Exchange", stocks);
         GameController gameController = new GameController(player, exchange);
         app.switchToMainView(gameController, player, exchange);
-
-      } catch (NumberFormatException er) {
-        app.showPopupMessage("Start capital must be a valid number", AlertType.ERROR);
-      } catch (IOException er) {
-        app.showPopupMessage("Could not read CSV file", AlertType.ERROR);
+      } catch (IOException ex) {
+        app.showPopupMessage("Error reading file", AlertType.ERROR);
       }
     });
   }

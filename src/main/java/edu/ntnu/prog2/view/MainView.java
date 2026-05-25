@@ -75,7 +75,7 @@ public class MainView extends StackPane implements Observer {
     moneyLabel = new Label();
     weekLabel = new Label();
 
-    Label best = new Label("Best Performing Stocks:");
+    Label best = new Label("Best Performing Stocks");
     best.getStyleClass().add("p");
     bestPerformingStockList = new ListView<>();
     bestPerformingStockList.setFixedCellSize(40);
@@ -290,7 +290,7 @@ public class MainView extends StackPane implements Observer {
 
   @Override
   public void update() {
-    moneyLabel.setText("Money: " + player.getMoney());
+    moneyLabel.setText("Money: $" + player.getMoney());
     weekLabel.setText("Week: " + exchange.getWeek());
     updateStockList();
     bestPerformingStockList.getItems().setAll(exchange.getGainers(9));
