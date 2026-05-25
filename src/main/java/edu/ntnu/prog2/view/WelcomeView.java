@@ -3,7 +3,7 @@ package edu.ntnu.prog2.view;
 import edu.ntnu.prog2.App;
 import edu.ntnu.prog2.controller.WelcomeController;
 import javafx.geometry.Insets;
-import javafx.scene.Scene;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -19,18 +19,31 @@ public class WelcomeView extends VBox {
   private final TextField startCapital;
   private final Button startGameBtn;
   private final Label selectedFileLabel;
+  private final Label nameLabel;
+  private final Label startCapitalLabel;
+  private final Label headerLabel;
 
   private File selectedFile;
 
   public WelcomeView(Stage stage) {
     setSpacing(10);
     setPadding(new Insets(30));
+    setAlignment(Pos.CENTER);
 
+    headerLabel = new Label("Millions");
+    headerLabel.getStyleClass().add("h1");
+
+    nameLabel = new Label("Enter your name:");
     nameField = new TextField();
     nameField.setPromptText("Enter your name");
+    nameField.setPrefWidth(400);
+    nameField.setMaxWidth(400);
 
+    startCapitalLabel = new Label("Enter your starting capital:");
     startCapital = new TextField();
     startCapital.setPromptText("Enter your start capital");
+    startCapital.setPrefWidth(400);
+    startCapital.setMaxWidth(400);
 
     Button chooseFileBtn = new  Button("Choose File");
     selectedFileLabel = new  Label("No File selected");
@@ -51,7 +64,7 @@ public class WelcomeView extends VBox {
 
     startGameBtn = new Button("Start Game");
 
-    getChildren().addAll(nameField, startCapital, chooseFileBtn, selectedFileLabel, startGameBtn);
+    getChildren().addAll(headerLabel, nameLabel, nameField, startCapitalLabel, startCapital, chooseFileBtn, selectedFileLabel, startGameBtn);
 
   }
 

@@ -77,32 +77,30 @@ public class MainView extends StackPane implements Observer {
 
     Label best = new Label("Best Performing Stocks:");
     best.getStyleClass().add("p");
-
     bestPerformingStockList = new ListView<>();
     bestPerformingStockList.setFixedCellSize(40);
-    setupStockListCellFactory(bestPerformingStockList, 80, 250, 120, 100);
-    bestPerformingStockList.setPrefWidth(800);
-
+    setupStockListCellFactory(bestPerformingStockList);
     VBox bestBox = new VBox(10);
-    bestBox.setAlignment(Pos.TOP_CENTER);
-    HBox bestHeader = createListHeader(100, 250, 120, 100, 100);
+    HBox bestHeader = createListHeader();
     bestBox.getChildren().addAll(best, bestHeader, bestPerformingStockList);
 
     Label worst = new Label("Worst Performing Stocks");
     worst.getStyleClass().add("p");
-
     worstPerformingStockList = new ListView<>();
     worstPerformingStockList.setFixedCellSize(40);
-    setupStockListCellFactory(worstPerformingStockList, 80, 250, 120, 100);
-    worstPerformingStockList.setPrefWidth(800);
-
+    setupStockListCellFactory(worstPerformingStockList);
     VBox worstBox = new VBox(10);
-    worstBox.setAlignment(Pos.TOP_CENTER);
-    HBox worstHeader = createListHeader(100, 250, 120, 100, 100);
+    HBox worstHeader = createListHeader();
     worstBox.getChildren().addAll(worst, worstHeader, worstPerformingStockList);
 
     HBox performanceBox = new HBox(20);
     performanceBox.getChildren().addAll(bestBox, worstBox);
+
+    bestPerformingStockList.prefWidthProperty()
+            .bind(performanceBox.widthProperty().divide(2).subtract(10));
+
+    worstPerformingStockList.prefWidthProperty()
+            .bind(performanceBox.widthProperty().divide(2).subtract(10));
 
 
     searchField = new TextField();
@@ -120,11 +118,12 @@ public class MainView extends StackPane implements Observer {
 
     stockList = new ListView<>();
     stockList.setFixedCellSize(40);
-    setupStockListCellFactory(stockList, 280, 350, 320, 340);
-    stockList.setPrefWidth(1200);
+    setupStockListCellFactory(stockList);
+    stockList.setMaxWidth(Double.MAX_VALUE);
+    VBox.setVgrow(stockList, Priority.ALWAYS);
     stockList.getItems().setAll(exchange.getAllStocks());
 
-    HBox mainHeader = createListHeader(280, 350, 320, 340, 100);
+    HBox mainHeader = createListHeader();
 
     Button nextWeekBtn = new Button("Next Week");
     nextWeekBtn.setOnAction(e -> controller.nextWeek());
@@ -182,7 +181,7 @@ public class MainView extends StackPane implements Observer {
     overlayPane.setVisible(true);
   }
 
-  private void setupStockListCellFactory(ListView<Stock> listView, int symbol, int company, int price, int change) {
+  private void setupStockListCellFactory(ListView<Stock> listView) {
     listView.setCellFactory(view -> new javafx.scene.control.ListCell<>() {
       private final Button seeMoreBtn = new Button("See More");
 
@@ -197,20 +196,12 @@ public class MainView extends StackPane implements Observer {
             showStockOverlay(stock);
           });
 
-          HBox cellBox = new HBox(20);
+          HBox cellBox = new HBox();
           cellBox.setAlignment(Pos.CENTER_LEFT);
 
           Label symbolLabel = new Label(stock.getSymbol());
-          symbolLabel.setAlignment(Pos.CENTER_LEFT);
-          symbolLabel.setPrefWidth(symbol);
-
           Label companyLabel = new Label(stock.getCompany());
-          companyLabel.setAlignment(Pos.CENTER_LEFT);
-          companyLabel.setPrefWidth(company);
-
-          Label priceLabel = new Label("$" + stock.getSalesPrice().toString());
-          priceLabel.setAlignment(Pos.CENTER_LEFT);
-          priceLabel.setPrefWidth(price);
+          Label priceLabel = new Label("$" + stock.getSalesPrice());
 
           String changeText;
           if (stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0) {
@@ -220,15 +211,24 @@ public class MainView extends StackPane implements Observer {
           } else {
             changeText = "0.00%";
           }
+
           Label changeTextLabel = new Label(changeText);
-          changeTextLabel.setAlignment(Pos.CENTER_LEFT);
-          changeTextLabel.setPrefWidth(change);
+
+          symbolLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.20));
+          companyLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.30));
+          priceLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.20));
+          changeTextLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.20));
+
+          Region spacer = new Region();
+          HBox.setHgrow(spacer, Priority.ALWAYS);
+
 
           cellBox.getChildren().addAll(
                   symbolLabel,
                   companyLabel,
                   priceLabel,
                   changeTextLabel,
+                  spacer,
                   seeMoreBtn);
 
           setGraphic(cellBox);
@@ -238,31 +238,30 @@ public class MainView extends StackPane implements Observer {
     });
   }
 
-  private HBox createListHeader(int symbol, int company, int price, int change, int seeMore) {
-    HBox listHeader = new HBox(20);
+  private HBox createListHeader() {
+    HBox listHeader = new HBox();
     listHeader.setAlignment(Pos.CENTER_LEFT);
-    listHeader.prefWidthProperty().bind(widthProperty().subtract(20));
 
-    Label stockHeader = new Label("Symbol");
-    stockHeader.setPrefWidth(symbol);
-
+    Label symbolHeader = new Label("Symbol");
     Label companyHeader = new Label("Company");
-    companyHeader.setPrefWidth(company);
-
     Label priceHeader = new Label("Stock price");
-    priceHeader.setPrefWidth(price);
-
     Label changeHeader = new Label("Price change");
-    changeHeader.setPrefWidth(change);
-
     Label seeMoreHeader = new Label("See stock info");
-    seeMoreHeader.setPrefWidth(seeMore);
+
+    symbolHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.20));
+    companyHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.30));
+    priceHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.20));
+    changeHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.20));
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
 
     listHeader.getChildren().addAll(
-            stockHeader,
+            symbolHeader,
             companyHeader,
             priceHeader,
             changeHeader,
+            spacer,
             seeMoreHeader
     );
 

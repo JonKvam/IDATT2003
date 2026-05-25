@@ -2,10 +2,8 @@ package edu.ntnu.prog2.view;
 
 import edu.ntnu.prog2.model.Transaction;
 import javafx.geometry.Insets;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -35,9 +33,25 @@ public class TransactionView extends VBox {
 
     transactionList = new ListView<>();
     transactionList.setPrefHeight(500);
-    setupTransactionCellFactory();
+    setupTransactionCellFactory(transactionList);
 
-    getChildren().addAll(topMenu, moneyLabel, netWorthLabel, weekLabel, transactionList);
+    HBox listHeader = new HBox();
+    listHeader.setAlignment(Pos.CENTER_LEFT);
+    listHeader.setMaxWidth(Double.MAX_VALUE);
+
+    Label week = new Label("Week");
+    Label stock = new Label("Stock");
+    Label quantity = new Label("Quantity");
+    Label value = new Label("Value");
+
+    week.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    stock.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    quantity.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    value.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+
+    listHeader.getChildren().addAll(week, stock, quantity, value);
+
+    getChildren().addAll(topMenu, moneyLabel, netWorthLabel, weekLabel, listHeader, transactionList);
   }
 
   public ListView<Transaction> getTransactionList() {
@@ -68,7 +82,7 @@ public class TransactionView extends VBox {
     return portfolioBtn;
   }
 
-  private void setupTransactionCellFactory() {
+  private void setupTransactionCellFactory(ListView<Transaction> listView) {
     transactionList.setCellFactory(list -> new ListCell<>() {
 
       @Override
@@ -76,20 +90,29 @@ public class TransactionView extends VBox {
         super.updateItem(transaction, empty);
 
         if (empty || transaction == null) {
+          setText(null);
           setGraphic(null);
           return;
         }
 
-        HBox row = new HBox(20);
+        HBox cellBox = new HBox();
+        cellBox.setAlignment(Pos.CENTER_LEFT);
+        cellBox.setMaxWidth(Double.MAX_VALUE);
 
-        Label week = new Label("Week: " + transaction.getWeek());
-        Label stock = new Label("Stock: " + transaction.getShare().getStock().getSymbol());
-        Label quantity = new Label("Quantity: " + transaction.getShare().getQuantity().toString());
+        Label week = new Label(String.valueOf(transaction.getWeek()));
+        Label stock = new Label(transaction.getShare().getStock().getSymbol());
+        Label quantity = new Label(transaction.getShare().getQuantity().toString());
         Label value = new Label("$ " + transaction.getCalculator().calculateTotal());
 
-        row.getChildren().addAll(week, stock, quantity, value);
+        week.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+        stock.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+        quantity.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+        value.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
 
-        setGraphic(row);
+        cellBox.getChildren().addAll(week, stock, quantity, value);
+
+        setGraphic(cellBox);
+        setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
       }
     });
   }

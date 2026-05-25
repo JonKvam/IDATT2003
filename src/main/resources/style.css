@@ -9,6 +9,12 @@
     -fx-text-align: center;
 }
 
+.h1 {
+    -fx-font-size: 35px;
+    -fx-text-fill: #1C1B1F;
+    -fx-text-align: center;
+}
+
 .input-field {
     -fx-background-color: #FFFFFF;
     -fx-border-color: #79747E;
