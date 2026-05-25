@@ -1,16 +1,9 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.App;
-import edu.ntnu.prog2.controller.GameController;
-import edu.ntnu.prog2.controller.SellStockController;
-import edu.ntnu.prog2.controller.StockController;
 import edu.ntnu.prog2.factory.PortfolioHeaderFactory;
 import edu.ntnu.prog2.factory.PortfolioListFactory;
-import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Share;
-import edu.ntnu.prog2.service.Exchange;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 

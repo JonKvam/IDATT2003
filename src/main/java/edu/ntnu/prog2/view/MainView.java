@@ -1,24 +1,17 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.App;
-import edu.ntnu.prog2.controller.GameController;
-import edu.ntnu.prog2.controller.StockController;
 import edu.ntnu.prog2.factory.StockHeaderFactory;
 import edu.ntnu.prog2.factory.StockListFactory;
 import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.observer.Observer;
 import edu.ntnu.prog2.service.Exchange;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import java.math.RoundingMode;
 import java.util.function.Consumer;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 

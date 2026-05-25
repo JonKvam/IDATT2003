@@ -21,6 +21,7 @@ public class WelcomeView extends VBox {
   private final TextField nameField;
   private final TextField startCapital;
   private final Button startGameBtn;
+  private final Button chooseFileBtn;
   private final Label selectedFileLabel;
   private final Label nameLabel;
   private final Label startCapitalLabel;
@@ -49,48 +50,10 @@ public class WelcomeView extends VBox {
     startCapital.setPrefWidth(400);
     startCapital.setMaxWidth(400);
 
-    Button chooseFileBtn = new  Button("Choose File");
+    chooseFileBtn = new  Button("Choose File");
     useDefaultFileCheckBox = new CheckBox("Use default file");
-
     selectedFileLabel = new  Label("No File selected");
 
-    useDefaultFileCheckBox.setOnAction(e -> {
-      if (!useDefaultFileCheckBox.isSelected()) {
-        selectedFile = null;
-        selectedFileLabel.setText("No file selected");
-        return;
-      }
-
-      try {
-        InputStream inputStream = getClass().getResourceAsStream("/sp500.csv");
-        if (inputStream == null) {
-          selectedFileLabel.setText("Could not find any file");
-        }
-
-        File tempFile = File.createTempFile("sp500", ".csv");
-        tempFile.deleteOnExit();
-
-        Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        selectedFile = tempFile;
-        selectedFileLabel.setText("using built in S&P500 stock list");
-      } catch (IOException ex) {
-        selectedFileLabel.setText("Error loading stock file");
-      }
-    });
-
-    chooseFileBtn.setOnAction(e -> {
-      FileChooser fileChooser = new FileChooser();
-      fileChooser.setTitle("Select a File");
-      fileChooser.getExtensionFilters().add(
-              new FileChooser.ExtensionFilter("CSV files", "*.csv")
-      );
-
-      File file = fileChooser.showOpenDialog(stage);
-      if (file != null) {
-        selectedFile = file;
-        selectedFileLabel.setText(file.getAbsolutePath());
-      }
-    });
 
     startGameBtn = new Button("Start Game");
 
@@ -117,6 +80,18 @@ public class WelcomeView extends VBox {
 
   public File getSelectedFile() {
     return selectedFile;
+  }
+
+  public Button getChooseFileBtn() {
+    return chooseFileBtn;
+  }
+
+  public CheckBox getUseDefaultFileCheckBox() {
+    return useDefaultFileCheckBox;
+  }
+
+  public Label getSelectedFileLabel() {
+    return selectedFileLabel;
   }
 
   public void setSelectedFile(File file) {
