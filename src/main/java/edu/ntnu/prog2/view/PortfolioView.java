@@ -45,20 +45,19 @@ public class PortfolioView extends VBox {
 
     sellBtn = new Button("Sell selected");
 
-    HBox listHeader = new HBox(20);
+    HBox listHeader = new HBox();
     listHeader.setAlignment(Pos.CENTER_LEFT);
+    listHeader.setMaxWidth(Double.MAX_VALUE);
 
     Label stockHeader = new Label("Stock");
-    stockHeader.setPrefWidth(350);
-
     Label quantityHeader = new Label("Quantity");
-    quantityHeader.setPrefWidth(350);
-
     Label buyHeader = new Label("Buy price");
-    buyHeader.setPrefWidth(350);
-
     Label currentHeader = new Label("Current price");
-    currentHeader.setPrefWidth(350);
+
+    stockHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    quantityHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    buyHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
+    currentHeader.prefWidthProperty().bind(listHeader.widthProperty().multiply(0.25));
 
     listHeader.getChildren().addAll(stockHeader, quantityHeader, buyHeader, currentHeader);
 
@@ -123,24 +122,19 @@ public class PortfolioView extends VBox {
           setGraphic(null);
           return;
         }
-          HBox cellBox = new HBox(20);
+          HBox cellBox = new HBox();
           cellBox.setAlignment(Pos.CENTER_LEFT);
+          cellBox.setMaxWidth(Double.MAX_VALUE);
 
           Label symbolLabel = new Label(share.getStock().getSymbol());
-          symbolLabel.setAlignment(Pos.CENTER_LEFT);
-          symbolLabel.setPrefWidth(350);
-
           Label quantityLabel = new Label(share.getQuantity().toString());
-          quantityLabel.setAlignment(Pos.CENTER_LEFT);
-          quantityLabel.setPrefWidth(350);
-
           Label buyPriceLabel = new Label("$" + share.getPurchasePrice());
-          buyPriceLabel.setAlignment(Pos.CENTER_LEFT);
-          buyPriceLabel.setPrefWidth(350);
-
           Label currentPriceLabel = new Label("$" + share.getStock().getSalesPrice());
-          currentPriceLabel.setAlignment(Pos.CENTER_LEFT);
-          currentPriceLabel.setPrefWidth(320);
+
+          symbolLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+          quantityLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+          buyPriceLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
+          currentPriceLabel.prefWidthProperty().bind(cellBox.widthProperty().multiply(0.25));
 
           cellBox.getChildren().addAll(
                   symbolLabel,
