@@ -5,6 +5,7 @@ import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Share;
 import edu.ntnu.prog2.service.Exchange;
 import edu.ntnu.prog2.view.PortfolioView;
+import edu.ntnu.prog2.view.SellStockView;
 import javafx.scene.control.Alert;
 
 import java.math.BigDecimal;
@@ -25,6 +26,7 @@ public class PortfolioController {
     this.app = app;
 
     setupView();
+    view.setShareCellFactory(this::showSellWindow);
     setupActions();
   }
 
@@ -46,8 +48,17 @@ public class PortfolioController {
     });
   }
 
-  private void refresh() {
-    setupView();
-    view.getPortfolioList().refresh();
+  private void showSellWindow(Share share) {
+    SellStockView sellView = new SellStockView();
+    sellView.setShareInfo(share);
+    new SellStockController(
+            sellView,
+            share,
+            player,
+            exchange,
+            gameController,
+            app
+    );
+    view.showOverlay(sellView);
   }
 }

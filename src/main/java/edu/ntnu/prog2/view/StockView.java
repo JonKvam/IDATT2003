@@ -37,6 +37,7 @@ public class StockView extends VBox {
     setPadding(new Insets(30));
 
     setAlignment(Pos.TOP_CENTER);
+    getStyleClass().add("stock-view");
 
     symbolLabel = new Label();
     companyLabel = new Label();
