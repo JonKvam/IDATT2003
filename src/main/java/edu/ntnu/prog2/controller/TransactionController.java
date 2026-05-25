@@ -5,6 +5,8 @@ import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.service.Exchange;
 import edu.ntnu.prog2.view.TransactionView;
 
+import java.math.RoundingMode;
+
 public class TransactionController {
   private final TransactionView view;
   private final Player player;
@@ -30,8 +32,8 @@ public class TransactionController {
   }
 
   private void setupView() {
-    view.getMoneyLabel().setText("Money: $" + player.getMoney());
-    view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth());
+    view.getMoneyLabel().setText("Money: $" + player.getMoney().setScale(2, RoundingMode.DOWN));
+    view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth().setScale(2, RoundingMode.DOWN));
     view.getWeekLabel().setText("Week: " + exchange.getWeek());
     view.getTransactionList().getItems().setAll(player.getTransactionArchive().getAllTransactions());
   }

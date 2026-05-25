@@ -8,6 +8,7 @@ import edu.ntnu.prog2.view.PortfolioView;
 import javafx.scene.control.Alert;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class PortfolioController {
   private final Player player;
@@ -29,44 +30,13 @@ public class PortfolioController {
 
   private void setupView() {
     view.getPortfolioList().getItems().setAll(player.getPortfolio().getShares());
-    view.getMoneyLabel().setText("Money: $" + player.getMoney());
-    view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth());
+    view.getMoneyLabel().setText("Money: $" + player.getMoney().setScale(2, RoundingMode.DOWN));
+    view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth().setScale(2, RoundingMode.DOWN));
     view.getWeekLabel().setText("Week: " + exchange.getWeek());
 
   }
 
   private void setupActions() {
-    view.getSellBtn().setOnAction(e -> {
-      Share selectedShare = view.getPortfolioList().getSelectionModel().getSelectedItem();
-      if (selectedShare == null) {
-        return;
-      }
-
-      String quantityText = view.getSellQuantityField().getText();
-      if  (quantityText == null || quantityText.isEmpty()) {
-        return;
-      }
-
-      BigDecimal quantityToSell = new BigDecimal(quantityText);
-      if (quantityToSell.compareTo(selectedShare.getQuantity()) > 0) {
-        app.showPopupMessage("Cannot sell more share than you own", Alert.AlertType.ERROR);
-        return;
-      }
-      if (quantityToSell.compareTo(selectedShare.getQuantity()) == 0) {
-        gameController.sellShare(selectedShare);
-      } else {
-        BigDecimal remainingQuantity = selectedShare.getQuantity().subtract(quantityToSell);
-        player.getPortfolio().removeShare(selectedShare);
-        Share remainingShare = new Share(selectedShare.getStock(), remainingQuantity, selectedShare.getPurchasePrice());
-        player.getPortfolio().addShare(remainingShare);
-        BigDecimal sellValue = selectedShare.getStock().getSalesPrice().multiply(quantityToSell);
-        player.addMoney(sellValue);
-        view.getSellQuantityField().clear();
-        refresh();
-      }
-      refresh();
-    });
-
     view.getExchangeBtn().setOnAction(e -> {
       app.switchToMainView(gameController, player, exchange);
     });

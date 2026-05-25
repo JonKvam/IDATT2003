@@ -8,7 +8,6 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -54,6 +53,7 @@ public class StockView extends VBox {
     priceChart.setTitle("Price History");
     priceChart.setPrefSize(400, 300);
     priceChart.setAnimated(false);
+    priceChart.setLegendVisible(false);
     priceChart.setHorizontalGridLinesVisible(false);
     priceChart.setVerticalGridLinesVisible(false);
 
@@ -71,7 +71,13 @@ public class StockView extends VBox {
 
     HBox quantityBox = new HBox(10);
     quantityBox.setAlignment(Pos.CENTER);
-    quantityBox.getChildren().addAll(minBtn, decreaseBtn, quantityTextField, increaseBtn, maxBtn);
+    quantityBox.getChildren().addAll(
+            minBtn,
+            decreaseBtn,
+            quantityTextField,
+            increaseBtn,
+            maxBtn
+    );
 
 
     buyBtn = new Button("Buy shares");
