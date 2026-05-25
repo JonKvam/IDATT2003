@@ -1,6 +1,9 @@
 package edu.ntnu.prog2.view;
 
+import edu.ntnu.prog2.factory.ChartFactory;
+import edu.ntnu.prog2.factory.QuantityControlFactory;
 import edu.ntnu.prog2.model.Stock;
+import edu.ntnu.prog2.util.PriceChartUtil;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.chart.LineChart;
@@ -50,13 +53,7 @@ public class StockView extends VBox {
     yAxis = new NumberAxis();
     yAxis.setLabel("Price");
 
-    priceChart = new LineChart<>(xAxis, yAxis);
-    priceChart.setTitle("Price History");
-    priceChart.setPrefSize(400, 300);
-    priceChart.setAnimated(false);
-    priceChart.setLegendVisible(false);
-    priceChart.setHorizontalGridLinesVisible(false);
-    priceChart.setVerticalGridLinesVisible(false);
+    priceChart = ChartFactory.createChart(xAxis, yAxis);
 
     buyStock = new Label();
     totalCostLabel = new Label("Total cost: $0");
@@ -70,9 +67,7 @@ public class StockView extends VBox {
     quantityTextField = new TextField();
     quantityTextField.setPromptText("Enter stock quantity");
 
-    HBox quantityBox = new HBox(10);
-    quantityBox.setAlignment(Pos.CENTER);
-    quantityBox.getChildren().addAll(
+    HBox quantityBox = QuantityControlFactory.createQuantityBox(
             minBtn,
             decreaseBtn,
             quantityTextField,
@@ -109,37 +104,14 @@ public class StockView extends VBox {
     lowestPriceLabel.setText("Lowest price: $" + stock.getLowestPrice());
     buyStock.setText("Buy shares in this stock");
 
-    priceChart.getData().clear();
-    XYChart.Series<Number, Number> series = new XYChart.Series<>();
-    series.setName(stock.getSymbol());
-    for (int i = 0; i < stock.getHistoricalPrices().size(); i++) {
-      series.getData().add(new XYChart.Data<>(i + 1, stock.getHistoricalPrices().get(i)));
-    }
-    priceChart.getData().add(series);
-
-    double minPrice = stock.getLowestPrice().doubleValue();
-    double maxPrice = stock.getHighestPrice().doubleValue();
-    double range = maxPrice - minPrice;
-    double padding = Math.max(range * 0.1, 1);
-
-    double lowerBound = Math.max(0, Math.floor((minPrice - padding) / 10.0) * 10);
-    double upperBound = Math.ceil((maxPrice + padding) / 10.0) * 10;
-
-    yAxis.setAutoRanging(false);
-    yAxis.setLowerBound(lowerBound);
-    yAxis.setUpperBound(upperBound);
-
-    if (range < 10) {
-      yAxis.setTickUnit(1);
-    } else if (range < 50) {
-      yAxis.setTickUnit(5);
-    } else if (range < 100) {
-      yAxis.setTickUnit(10);
-    } else if (range < 500) {
-      yAxis.setTickUnit(50);
-    } else {
-      yAxis.setTickUnit(100);
-    }
+    PriceChartUtil.updateChart(
+            priceChart,
+            yAxis,
+            stock.getSymbol(),
+            stock.getHistoricalPrices(),
+            stock.getLowestPrice(),
+            stock.getHighestPrice()
+    );
   }
 
   public TextField getQuantityTextField() {
