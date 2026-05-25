@@ -107,4 +107,11 @@ public abstract class Transaction {
    * @param player player to commit purchase
    */
   public abstract void commit(Player player);
+
+  /**
+   * Returns the type of transaction.
+   *
+   * @return transaction type
+   */
+  public abstract String getTransactionType();
 }

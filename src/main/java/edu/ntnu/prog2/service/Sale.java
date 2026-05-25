@@ -13,6 +13,13 @@ import edu.ntnu.prog2.model.Transaction;
  * @author Nicolai
  */
 public class Sale extends Transaction {
+
+  /**
+   * Constructor for sale.
+   *
+   * @param share instance of share to be sold
+   * @param week the week of which the sale takes place
+   */
   public Sale(Share share, int week) {
     super(share, week, new SaleCalculator(share));
   }
@@ -27,7 +34,12 @@ public class Sale extends Transaction {
     validateCommit(player);
     setCommitted(true);
     player.addMoney(calculator.calculateTotal());
-    player.getPortfolio().removeShare(getShare());
+    player.getPortfolio().reduceShareQuantity(getShare(), getShare().getQuantity());
     player.getTransactionArchive().addTransaction(this);
+  }
+
+  @Override
+  public String getTransactionType() {
+    return "Sale";
   }
 }

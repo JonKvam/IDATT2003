@@ -5,7 +5,7 @@ import javafx.scene.layout.HBox;
 
 public final class TransactionHeaderFactory {
 
-  private static final double COLUMN_WIDTH = 0.25;
+  private static final double COLUMN_WIDTH = 0.20;
 
   private TransactionHeaderFactory() {}
 
@@ -15,6 +15,7 @@ public final class TransactionHeaderFactory {
 
     Label week = new Label("Week");
     Label stock = new Label("Stock");
+    Label type = new Label("Type");
     Label quantity = new Label("Quantity");
     Label value = new Label("Value");
 
@@ -26,6 +27,7 @@ public final class TransactionHeaderFactory {
     header.getChildren().addAll(
             week,
             stock,
+            type,
             quantity,
             value
     );
