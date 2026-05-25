@@ -37,7 +37,8 @@ public class App extends Application {
   }
 
   public void switchToMainView(GameController controller, Player player, Exchange exchange) {
-    MainView mainView = new MainView(this, controller, player, exchange);
+    MainView mainView = new MainView(player, exchange);
+    new MainController(mainView, controller, player, exchange, this);
     scene.setRoot(mainView);
   }
 
