@@ -98,6 +98,7 @@ public class MainController {
     StockView stockView = new StockView();
 
     new StockController(
+            view,
             stockView,
             stock,
             player,

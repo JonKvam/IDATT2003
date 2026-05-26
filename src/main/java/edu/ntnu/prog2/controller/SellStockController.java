@@ -1,16 +1,22 @@
 package edu.ntnu.prog2.controller;
 
 import edu.ntnu.prog2.App;
+import edu.ntnu.prog2.factory.ReceiptFactory;
 import edu.ntnu.prog2.model.Player;
+import edu.ntnu.prog2.model.ReceiptData;
 import edu.ntnu.prog2.model.Share;
 import edu.ntnu.prog2.service.Exchange;
+import edu.ntnu.prog2.view.PortfolioView;
+import edu.ntnu.prog2.view.ReceiptView;
 import edu.ntnu.prog2.view.SellStockView;
 import javafx.scene.control.Alert;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class SellStockController {
   private SellStockView sellStockView;
+  private final PortfolioView portfolioView;
   private Share share;
   private Player player;
   private Exchange exchange;
@@ -18,12 +24,14 @@ public class SellStockController {
   private App app;
 
   public SellStockController(
+          PortfolioView portfolioView,
           SellStockView view,
           Share share,
           Player player,
           Exchange exchange,
           GameController gameController,
           App app) {
+    this.portfolioView = portfolioView;
     this.sellStockView = view;
     this.share = share;
     this.player = player;
@@ -54,16 +62,31 @@ public class SellStockController {
 
         Share soldShare = new Share(share.getStock(), quantity, share.getPurchasePrice());
 
+        BigDecimal grossValue = share.getStock().getSalesPrice().multiply(quantity).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal commission = grossValue.multiply(new BigDecimal("0.005")).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal netValue = grossValue.subtract(commission);
+        BigDecimal purchaseValue = soldShare.getPurchasePrice().multiply(quantity);
+        BigDecimal profit = netValue.subtract(purchaseValue);
+
         gameController.sellShare(soldShare);
-        app.showPopupMessage("Sale successful", Alert.AlertType.INFORMATION);
-        app.switchToPortfolioView(gameController, player, exchange);
+        ReceiptData receiptData =
+                ReceiptFactory.createSaleReceipt(
+                        soldShare,
+                        exchange.getWeek(),
+                        commission,
+                        netValue,
+                        profit
+                );
+
+        ReceiptView receiptView = new ReceiptView();
+
+        new ReceiptController(receiptView, receiptData);
+
+        portfolioView.showReceiptOverlay(receiptView);
+
       } catch (Exception ex) {
         ex.printStackTrace();
-
-        app.showPopupMessage(
-                ex.getMessage(),
-                Alert.AlertType.ERROR
-        );
+        app.showPopupMessage(ex.getMessage(), Alert.AlertType.ERROR);
       }
     });
 

@@ -123,4 +123,13 @@ public class PortfolioView extends StackPane {
     overlayPane.setVisible(true);
     sellView.getBackBtn().setOnAction(e -> overlayPane.setVisible(false));
   }
+
+  public void showReceiptOverlay(ReceiptView receiptView) {
+    overlayPane.getChildren().clear();
+    receiptView.setMaxWidth(500);
+    receiptView.setMaxHeight(500);
+    overlayPane.getChildren().add(receiptView);
+    overlayPane.setVisible(true);
+    receiptView.getCloseBtn().setOnAction(e -> overlayPane.setVisible(false));
+  }
 }

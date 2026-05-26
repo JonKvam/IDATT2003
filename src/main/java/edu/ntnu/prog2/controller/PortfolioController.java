@@ -52,6 +52,7 @@ public class PortfolioController {
     SellStockView sellView = new SellStockView();
     sellView.setShareInfo(share);
     new SellStockController(
+            view,
             sellView,
             share,
             player,

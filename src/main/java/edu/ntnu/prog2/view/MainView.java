@@ -4,14 +4,13 @@ import edu.ntnu.prog2.factory.StockHeaderFactory;
 import edu.ntnu.prog2.factory.StockListFactory;
 import edu.ntnu.prog2.factory.StockSectionFactory;
 import edu.ntnu.prog2.model.Player;
+import edu.ntnu.prog2.model.ReceiptData;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.observer.Observer;
 import edu.ntnu.prog2.service.Exchange;
 import javafx.geometry.Insets;
 import java.math.RoundingMode;
 import java.util.function.Consumer;
-
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
@@ -185,6 +184,15 @@ public class MainView extends StackPane implements Observer {
     overlayPane.getChildren().add(stockView);
     overlayPane.setVisible(true);
     stockView.getBackBtn().setOnAction(event -> overlayPane.setVisible(false));
+  }
+
+  public void showReceiptOverlay(ReceiptView receiptView) {
+    overlayPane.getChildren().clear();
+    receiptView.setMaxWidth(500);
+    receiptView.setMaxHeight(500);
+    overlayPane.getChildren().add(receiptView);
+    overlayPane.setVisible(true);
+    receiptView.getCloseBtn().setOnAction(event -> overlayPane.setVisible(false));
   }
 
   @Override
