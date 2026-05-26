@@ -5,6 +5,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
+/**
+ * Factory class for creating header used in the portfolio.
+ *
+ * <p>The header contains labels for stock information used in the
+ * portfolio view</p>
+ *
+ * @author Nicolai
+ */
 public final class PortfolioHeaderFactory {
 
   private static final double STOCK_WIDTH = 0.20;
@@ -12,8 +20,16 @@ public final class PortfolioHeaderFactory {
   private static final double BUY_WIDTH = 0.20;
   private static final double CURRENT_WIDTH = 0.20;
 
+  /**
+   * Private constructor to prevent instantiation of this utility class.
+   */
   private PortfolioHeaderFactory() {}
 
+  /**
+   * Creates a header row for the portfolio list.
+   *
+   * @return a HBox containing the portfolio list header
+   */
   public static HBox createHeader() {
 
     HBox header = new HBox();

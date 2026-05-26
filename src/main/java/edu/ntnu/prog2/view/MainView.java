@@ -4,23 +4,38 @@ import edu.ntnu.prog2.factory.StockHeaderFactory;
 import edu.ntnu.prog2.factory.StockListFactory;
 import edu.ntnu.prog2.factory.StockSectionFactory;
 import edu.ntnu.prog2.model.Player;
-import edu.ntnu.prog2.model.ReceiptData;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.observer.Observer;
 import edu.ntnu.prog2.service.Exchange;
-import javafx.geometry.Insets;
 import java.math.RoundingMode;
 import java.util.function.Consumer;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.geometry.Insets;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
-
+/**
+ * Main view displaying the stock exchange and player information.
+ *
+ * <p>This view presents all available stocks, best and worst performing stocks
+ * the players current balance and the current week.
+ * it also provides controls for searching and filtering stocks,
+ * progressing to the next week and viewing transactions and portfolio holdings</p>
+ *
+ * @author Nicolai
+ */
 public class MainView extends StackPane implements Observer {
   private final Player player;
   private final Exchange exchange;
   private Label moneyLabel;
   private Label weekLabel;
-  private Label headerLabel;
   private ListView<Stock> bestPerformingStockList;
   private ListView<Stock> worstPerformingStockList;
   private ListView<Stock> stockList;
@@ -29,12 +44,16 @@ public class MainView extends StackPane implements Observer {
   private StackPane overlayPane;
   private Button nextWeekBtn;
   private Button endGameBtn;
-  private Button exchangeBtn;
   private Button transactionBtn;
   private Button portfolioBtn;
   private Button infoBtn;
 
-
+  /**
+   * Creates a MainView.
+   *
+   * @param player the player whose information is displayed
+   * @param exchange the stock exchange providing stock data
+   */
   public MainView(Player player, Exchange exchange) {
     this.player = player;
     this.exchange = exchange;
@@ -49,7 +68,7 @@ public class MainView extends StackPane implements Observer {
     VBox contentBox = new VBox(10);
     contentBox.setPadding(new Insets(30));
 
-    exchangeBtn =  new Button(" Stock Exchange");
+    Button exchangeBtn = new Button(" Stock Exchange");
     exchangeBtn.getStyleClass().add("button-big");
 
     transactionBtn =  new Button("Transaction");
@@ -64,7 +83,7 @@ public class MainView extends StackPane implements Observer {
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn, infoBtn);
 
-    headerLabel = new Label("Stock Exchange");
+    Label headerLabel = new Label("Stock Exchange");
     headerLabel.getStyleClass().add("h1");
 
     moneyLabel = new Label();
@@ -96,10 +115,14 @@ public class MainView extends StackPane implements Observer {
     mainHeader.getStyleClass().add("p");
 
     bestPerformingStockList = new ListView<>();
-    VBox bestBox = StockSectionFactory.createSection("Best Performing Stocks", bestPerformingStockList);
+    VBox bestBox = StockSectionFactory.createSection(
+            "Best Performing Stocks", bestPerformingStockList)
+            ;
 
     worstPerformingStockList = new ListView<>();
-    VBox worstBox = StockSectionFactory.createSection("Worst Performing Stocks", worstPerformingStockList);
+    VBox worstBox = StockSectionFactory.createSection(
+            "Worst Performing Stocks", worstPerformingStockList
+    );
 
     HBox performanceBox = new HBox(20);
     performanceBox.getChildren().addAll(bestBox, worstBox);
@@ -110,7 +133,7 @@ public class MainView extends StackPane implements Observer {
     worstPerformingStockList.prefWidthProperty()
             .bind(performanceBox.widthProperty().divide(2).subtract(10));
 
-    nextWeekBtn = new Button("Next Week");
+    nextWeekBtn = new Button("Next Week ->");
     nextWeekBtn.getStyleClass().add("button-big");
 
     endGameBtn = new Button("End Game");
@@ -179,12 +202,22 @@ public class MainView extends StackPane implements Observer {
     exchange.addObserver(this);
   }
 
+  /**
+   * Sets the cell factory used for all stocks listed in the view.
+   *
+   * @param action action to perform when a stock is selected
+   */
   public void setStockCellFactory(Consumer<Stock> action) {
     stockList.setCellFactory(StockListFactory.createStockCellFactory(action));
     bestPerformingStockList.setCellFactory(StockListFactory.createStockCellFactory(action));
     worstPerformingStockList.setCellFactory(StockListFactory.createStockCellFactory(action));
   }
 
+  /**
+   * Displays a stock information overlay.
+   *
+   * @param stockView the stock view to display
+   */
   public void showOverlay(StockView stockView) {
     overlayPane.getChildren().clear();
     stockView.setMaxWidth(800);
@@ -194,6 +227,11 @@ public class MainView extends StackPane implements Observer {
     stockView.getBackBtn().setOnAction(event -> overlayPane.setVisible(false));
   }
 
+  /**
+   * Displays a transaction receipt overlay.
+   *
+   * @param receiptView the receipt view to display
+   */
   public void showReceiptOverlay(ReceiptView receiptView) {
     overlayPane.getChildren().clear();
     receiptView.setMaxWidth(500);
@@ -203,6 +241,11 @@ public class MainView extends StackPane implements Observer {
     receiptView.getCloseBtn().setOnAction(event -> overlayPane.setVisible(false));
   }
 
+  /**
+   * Displays an information overlay containing game instruction.
+   *
+   * @param infoView the information view to display
+   */
   public void showInfoOverlay(InfoView infoView) {
     overlayPane.getChildren().clear();
     infoView.setMaxWidth(600);

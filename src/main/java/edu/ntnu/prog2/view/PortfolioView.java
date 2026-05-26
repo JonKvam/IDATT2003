@@ -3,27 +3,37 @@ package edu.ntnu.prog2.view;
 import edu.ntnu.prog2.factory.PortfolioHeaderFactory;
 import edu.ntnu.prog2.factory.PortfolioListFactory;
 import edu.ntnu.prog2.model.Share;
-import javafx.geometry.Insets;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-
 import java.util.function.Consumer;
+import javafx.geometry.Insets;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying the players portfolio.
+ *
+ * <p>The view displays information about the players current balance,
+ * net worth, trading status and owned shares.
+ * it also provides navigation buttons for switching the game view</p>
+ *
+ * @author Nicolai
+ */
 public class PortfolioView extends StackPane {
   private final ListView<Share> portfolioList;
-  private Label moneyLabel;
-  private Label weekLabel;
-  private Label netWorthLabel;
-  private Label headerLabel;
-  private Label status;
-  private Button sellBtn;
-  private Button backBtn;
-  private TextField sellQuantityField;
+  private final Label moneyLabel;
+  private final Label weekLabel;
+  private final Label netWorthLabel;
+  private final Label status;
   private final Button exchangeBtn;
   private final Button transactionBtn;
-  private final Button portfolioBtn;
-  private StackPane overlayPane;
+  private final StackPane overlayPane;
 
+  /**
+   * Creates a new portfolio view and initializes all user interface components.
+   */
   public  PortfolioView() {
 
     VBox contentBox = new VBox(10);
@@ -35,14 +45,14 @@ public class PortfolioView extends StackPane {
     transactionBtn =  new Button("Transaction");
     transactionBtn.getStyleClass().add("button-big");
 
-    portfolioBtn =  new Button("Portfolio");
+    Button portfolioBtn = new Button("Portfolio");
     portfolioBtn.getStyleClass().add("button-big");
 
     HBox topMenu = new HBox(20);
 
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
-    headerLabel = new Label("Portfolio");
+    Label headerLabel = new Label("Portfolio");
     headerLabel.getStyleClass().add("h1");
 
     moneyLabel = new Label();
@@ -111,10 +121,20 @@ public class PortfolioView extends StackPane {
     return transactionBtn;
   }
 
+  /**
+   * Sets the cell factory used for displaying shares in the portfolio list.
+   *
+   * @param action the action to perform when the user selects a share.
+   */
   public void setShareCellFactory(Consumer<Share> action) {
     portfolioList.setCellFactory(PortfolioListFactory.createShareCellFactory(action));
   }
 
+  /**
+   * Displays a sell stock view as an overlay on top of the portfolio view.
+   *
+   * @param sellView the sell stock view to display
+   */
   public void showOverlay(SellStockView sellView) {
     overlayPane.getChildren().clear();
     sellView.setMaxWidth(800);
@@ -124,6 +144,11 @@ public class PortfolioView extends StackPane {
     sellView.getBackBtn().setOnAction(e -> overlayPane.setVisible(false));
   }
 
+  /**
+   * Displays a transaction receipt as an overlay on top of the portfolio view.
+   *
+   * @param receiptView the receipt view to display
+   */
   public void showReceiptOverlay(ReceiptView receiptView) {
     overlayPane.getChildren().clear();
     receiptView.setMaxWidth(500);

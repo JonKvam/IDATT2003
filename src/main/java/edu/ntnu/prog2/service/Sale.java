@@ -32,7 +32,7 @@ public class Sale extends Transaction {
   @Override
   public void commit(Player player) {
     validateCommit(player);
-    setCommitted(true);
+    setCommitted();
     player.addMoney(calculator.calculateTotal());
     player.getPortfolio().reduceShareQuantity(getShare(), getShare().getQuantity());
     player.getTransactionArchive().addTransaction(this);

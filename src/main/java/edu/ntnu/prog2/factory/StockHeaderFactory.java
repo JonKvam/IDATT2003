@@ -5,6 +5,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
+/**
+ * Factory class for creating a stock list header.
+ *
+ * <p>The header contains labels for stock information used in the
+ *  main view</p>
+ *
+ * @author Nicolai
+ */
 public final class StockHeaderFactory {
 
   private static final double SYMBOL_WIDTH = 0.20;
@@ -12,8 +20,16 @@ public final class StockHeaderFactory {
   private static final double PRICE_WIDTH = 0.20;
   private static final double CHANGE_WIDTH = 0.20;
 
+  /**
+   * Private constructor to prevent instantiation of this utility class.
+   */
   private StockHeaderFactory() {}
 
+  /**
+   * Creates a header row for stock lists.
+   *
+   * @return a HBox containing the stock list header
+   */
   public static HBox createHeader() {
 
     HBox header = new HBox();

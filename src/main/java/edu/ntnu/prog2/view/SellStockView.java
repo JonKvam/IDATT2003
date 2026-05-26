@@ -14,6 +14,15 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying information about a
+ * share and allowing the user to sell owned shares.
+ *
+ * <p>The view presents details about the selected stock, including: company,
+ * current price, number of owned shares, and a chart showing historical prices</p>
+ *
+ * @author Nicolai
+ */
 public class SellStockView extends VBox {
   private final Label symbolLabel;
   private final Label companyLabel;
@@ -22,7 +31,6 @@ public class SellStockView extends VBox {
   private final Label grossValueLabel;
   private final Label commissionLabel;
   private final Label netValueLabel;
-  private final Label sellShare;
   private final TextField quantityTextField;
   private final Button maxBtn;
   private final Button minBtn;
@@ -33,6 +41,9 @@ public class SellStockView extends VBox {
   private final LineChart<Number, Number> priceChart;
   private final NumberAxis yAxis;
 
+  /**
+   * Creates a new sellStockView and initializes all user interface components.
+   */
   public SellStockView() {
     setSpacing(10);
     setPadding(new Insets(30));
@@ -61,7 +72,7 @@ public class SellStockView extends VBox {
 
     priceChart = ChartFactory.createChart(xAxis, yAxis);
 
-    sellShare = new Label();
+    Label sellShare = new Label();
     sellShare.getStyleClass().add("medium-text");
 
     grossValueLabel = new Label("Gross value: $0");
@@ -117,6 +128,12 @@ public class SellStockView extends VBox {
     );
   }
 
+  /**
+   * Updates the view with information about the selected share
+   * and displays the stocks historical prices.
+   *
+   * @param share whose information is displayed.
+   */
   public void setShareInfo(Share share) {
     symbolLabel.setText("Symbol: " + share.getStock().getSymbol());
     companyLabel.setText("Company: " + share.getStock().getCompany());

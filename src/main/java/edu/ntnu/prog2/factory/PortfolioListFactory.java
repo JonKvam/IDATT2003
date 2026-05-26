@@ -1,25 +1,43 @@
 package edu.ntnu.prog2.factory;
 
 import edu.ntnu.prog2.model.Share;
+import java.util.function.Consumer;
 import javafx.geometry.Pos;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.util.Callback;
 
-import java.util.function.Consumer;
-
+/**
+ * Factory class for creating portfolio list cells.
+ *
+ * <p>This factory creates custom list cells used by a
+ * list view to display shares in a players portfolio</p>
+ *
+ * @author Nicolai
+ */
 public final class PortfolioListFactory {
 
-  private static final double STOCK_WIDTH = 0.20;
-  private static final double QUANTITY_WIDTH = 0.20;
-  private static final double BUY_WIDTH = 0.20;
-  private static final double CURRENT_WIDTH = 0.20;
+  private static final double WIDTH = 0.20;
 
+  /**
+   * Private constructor to prevent instantiation of this utility class.
+   */
   private PortfolioListFactory() {}
 
+  /**
+   * Creates a cell factory for displaying shares in a portfolio list.
+   *
+   * @param action the action to perform when the see more button is pressed
+   * @return a callback that creates custom share cells
+   */
   public static Callback<ListView<Share>, ListCell<Share>>
-  createShareCellFactory(Consumer<Share> action) {
-
+      createShareCellFactory(Consumer<Share> action) {
     return list -> new ShareCell(action);
   }
 
@@ -54,10 +72,10 @@ public final class PortfolioListFactory {
       Label buy = new Label("$" + share.getPurchasePrice());
       Label current = new Label("$" + share.getStock().getSalesPrice());
 
-      stock.prefWidthProperty().bind(row.widthProperty().multiply(STOCK_WIDTH));
-      quantity.prefWidthProperty().bind(row.widthProperty().multiply(QUANTITY_WIDTH));
-      buy.prefWidthProperty().bind(row.widthProperty().multiply(BUY_WIDTH));
-      current.prefWidthProperty().bind(row.widthProperty().multiply(CURRENT_WIDTH));
+      stock.prefWidthProperty().bind(row.widthProperty().multiply(WIDTH));
+      quantity.prefWidthProperty().bind(row.widthProperty().multiply(WIDTH));
+      buy.prefWidthProperty().bind(row.widthProperty().multiply(WIDTH));
+      current.prefWidthProperty().bind(row.widthProperty().multiply(WIDTH));
 
       Region spacer = new Region();
       HBox.setHgrow(spacer, Priority.ALWAYS);

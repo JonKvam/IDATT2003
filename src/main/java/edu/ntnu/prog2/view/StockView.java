@@ -14,6 +14,15 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying detailed information about a stock.
+ *
+ * <p>This view presents information about a selected stock, including
+ * company details, current and historical prices, and controls for
+ * purchasing shares. It also displays a price history chart.</p>
+ *
+ * @author Nicolai
+ */
 public class StockView extends VBox {
   private final Label symbolLabel;
   private final Label companyLabel;
@@ -34,6 +43,9 @@ public class StockView extends VBox {
   private final Button minBtn;
   private final NumberAxis yAxis;
 
+  /**
+   * Creates a new stock view and initializes all user interface components.
+   */
   public StockView() {
     setSpacing(10);
     setPadding(new Insets(30));
@@ -127,6 +139,11 @@ public class StockView extends VBox {
     );
   }
 
+  /**
+   * Updates the view with information about the selected stock.
+   *
+   * @param stock the stock whose information is displayed
+   */
   public void setStockInfo(Stock stock) {
     symbolLabel.setText("Symbol: " + stock.getSymbol());
     companyLabel.setText("Company: " + stock.getCompany());

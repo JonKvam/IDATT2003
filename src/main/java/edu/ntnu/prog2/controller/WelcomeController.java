@@ -7,7 +7,6 @@ import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.service.Exchange;
 import edu.ntnu.prog2.view.WelcomeView;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;

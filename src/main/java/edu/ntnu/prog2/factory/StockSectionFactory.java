@@ -5,11 +5,28 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
+/**
+ * Factory class for creating stock list sections.
+ *
+ * <p>A stock section consists of a title, a heading and a listview</p>
+ *
+ * @author Nicolai
+ */
 public final class StockSectionFactory {
 
+  /**
+   * Private constructor to prevent instantiation of this utility class.
+   */
   private StockSectionFactory() {
   }
 
+  /**
+   * Creates a stock section containing a heading, a stock header and provides a stock list.
+   *
+   * @param title the title displayed above the stock list
+   * @param listView the list view containing stocks
+   * @return a VBox containing the complete stock section
+   */
   public static VBox createSection(String title, ListView<Stock> listView) {
     Label heading = new Label(title);
     heading.getStyleClass().add("p");
