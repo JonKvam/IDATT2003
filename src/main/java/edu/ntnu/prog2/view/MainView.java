@@ -32,6 +32,7 @@ public class MainView extends StackPane implements Observer {
   private Button exchangeBtn;
   private Button transactionBtn;
   private Button portfolioBtn;
+  private Button infoBtn;
 
 
   public MainView(Player player, Exchange exchange) {
@@ -57,8 +58,11 @@ public class MainView extends StackPane implements Observer {
     portfolioBtn =  new Button("Portfolio");
     portfolioBtn.getStyleClass().add("button-big");
 
+    infoBtn = new Button("Info");
+    infoBtn.getStyleClass().add("button-big");
+
     HBox topMenu = new HBox(20);
-    topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
+    topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn, infoBtn);
 
     headerLabel = new Label("Stock Exchange");
     headerLabel.getStyleClass().add("h1");
@@ -146,6 +150,10 @@ public class MainView extends StackPane implements Observer {
     return transactionBtn;
   }
 
+  public Button getInfoBtn() {
+    return infoBtn;
+  }
+
   public Button getNextWeekBtn() {
     return nextWeekBtn;
   }
@@ -193,6 +201,15 @@ public class MainView extends StackPane implements Observer {
     overlayPane.getChildren().add(receiptView);
     overlayPane.setVisible(true);
     receiptView.getCloseBtn().setOnAction(event -> overlayPane.setVisible(false));
+  }
+
+  public void showInfoOverlay(InfoView infoView) {
+    overlayPane.getChildren().clear();
+    infoView.setMaxWidth(600);
+    infoView.setMaxHeight(500);
+    overlayPane.getChildren().add(infoView);
+    overlayPane.setVisible(true);
+    infoView.getCloseBtn().setOnAction(event -> overlayPane.setVisible(false));
   }
 
   @Override
