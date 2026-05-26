@@ -30,8 +30,13 @@ public class PortfolioView extends StackPane {
     contentBox.setPadding(new Insets(30));
 
     exchangeBtn =  new Button(" Stock Exchange");
-    transactionBtn =  new Button(" Stock Transaction");
-    portfolioBtn =  new Button(" Stock Portfolio");
+    exchangeBtn.getStyleClass().add("button-big");
+
+    transactionBtn =  new Button("Transaction");
+    transactionBtn.getStyleClass().add("button-big");
+
+    portfolioBtn =  new Button("Portfolio");
+    portfolioBtn.getStyleClass().add("button-big");
 
     HBox topMenu = new HBox(20);
 
@@ -41,9 +46,16 @@ public class PortfolioView extends StackPane {
     headerLabel.getStyleClass().add("h1");
 
     moneyLabel = new Label();
+    moneyLabel.getStyleClass().add("p");
+
     netWorthLabel = new Label();
+    netWorthLabel.getStyleClass().add("p");
+
     weekLabel = new Label();
+    weekLabel.getStyleClass().add("p");
+
     status = new Label();
+    status.getStyleClass().add("p");
 
     portfolioList = new ListView<>();
     portfolioList.setPrefHeight(300);
@@ -105,8 +117,8 @@ public class PortfolioView extends StackPane {
 
   public void showOverlay(SellStockView sellView) {
     overlayPane.getChildren().clear();
-    sellView.setMaxWidth(600);
-    sellView.setMaxHeight(600);
+    sellView.setMaxWidth(800);
+    sellView.setMaxHeight(700);
     overlayPane.getChildren().add(sellView);
     overlayPane.setVisible(true);
     sellView.getBackBtn().setOnAction(e -> overlayPane.setVisible(false));

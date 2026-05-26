@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 
 public final class StockListFactory {
 
-  private static final double SYMBOL_WIDTH = 0.20;
+  private static final double SYMBOL_WIDTH = 0.15;
   private static final double COMPANY_WIDTH = 0.30;
   private static final double PRICE_WIDTH = 0.20;
   private static final double CHANGE_WIDTH = 0.20;
@@ -48,6 +48,7 @@ public final class StockListFactory {
       }
 
       seeMoreBtn.setOnAction(e -> seeMoreAction.accept(stock));
+      seeMoreBtn.getStyleClass().add("dark-button");
 
       HBox cellBox = new HBox();
       cellBox.setAlignment(Pos.CENTER_LEFT);
@@ -55,8 +56,6 @@ public final class StockListFactory {
       Label symbolLabel = new Label(stock.getSymbol());
       Label companyLabel = new Label(stock.getCompany());
       Label priceLabel = new Label("$" + stock.getSalesPrice());
-
-      String changeText;
 
       Label changeLabel = new Label(
               StockFormattingUtil.formatPriceChange(stock.getLatestPriceChange())

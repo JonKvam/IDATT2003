@@ -19,10 +19,19 @@ public final class PortfolioHeaderFactory {
     HBox header = new HBox();
 
     Label stock = new Label("Stock");
+    stock.getStyleClass().add("header-text");
+
     Label quantity = new Label("Quantity");
+    quantity.getStyleClass().add("header-text");
+
     Label buy = new Label("Buy price");
+    buy.getStyleClass().add("header-text");
+
     Label current = new Label("Current price");
+    current.getStyleClass().add("header-text");
+
     Label info = new Label("See stock info");
+    info.getStyleClass().add("header-text");
 
     stock.prefWidthProperty().bind(header.widthProperty().multiply(STOCK_WIDTH));
     quantity.prefWidthProperty().bind(header.widthProperty().multiply(QUANTITY_WIDTH));

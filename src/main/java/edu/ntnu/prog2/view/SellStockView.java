@@ -41,27 +41,53 @@ public class SellStockView extends VBox {
     getStyleClass().add("stock-view");
 
     symbolLabel = new Label("Symbol: ");
+    symbolLabel.getStyleClass().add("medium-text");
+
     companyLabel = new Label("Company: ");
+    companyLabel.getStyleClass().add("medium-text");
+
     currentPriceLabel = new Label("Current Price: ");
+    currentPriceLabel.getStyleClass().add("current-price");
+
     ownedSharesLabel = new Label("Owned Shares: ");
+    ownedSharesLabel.getStyleClass().add("medium-text");
 
     NumberAxis xAxis = new NumberAxis();
     xAxis.setLabel("Week");
+    xAxis.getStyleClass().add("small-text");
     yAxis = new NumberAxis();
     yAxis.setLabel("Price");
+    yAxis.getStyleClass().add("small-text");
 
     priceChart = ChartFactory.createChart(xAxis, yAxis);
 
     sellShare = new Label();
+    sellShare.getStyleClass().add("medium-text");
+
     grossValueLabel = new Label("Gross value: $0");
+    grossValueLabel.getStyleClass().add("medium-text");
+
     commissionLabel = new Label("Commission: $0");
+    commissionLabel.getStyleClass().add("medium-text");
+
     netValueLabel = new Label("Net Value: $0");
+    netValueLabel.getStyleClass().add("medium-text");
 
     increaseBtn = new Button("+");
+    increaseBtn.getStyleClass().add("light-button");
+
     decreaseBtn = new Button("-");
+    decreaseBtn.getStyleClass().add("light-button");
+
     maxBtn = new Button("Max");
+    maxBtn.getStyleClass().add("light-button");
+
     minBtn = new Button("Min");
+    minBtn.getStyleClass().add("light-button");
+
     quantityTextField = new TextField();
+    quantityTextField.getStyleClass().add("input-field");
+
     quantityTextField.setPromptText("Quantity to sell");
 
     HBox quantityBox = QuantityControlFactory.createQuantityBox(
@@ -78,8 +104,8 @@ public class SellStockView extends VBox {
     getChildren().addAll(
             symbolLabel,
             companyLabel,
-            currentPriceLabel,
             ownedSharesLabel,
+            currentPriceLabel,
             priceChart,
             sellShare,
             quantityBox,
