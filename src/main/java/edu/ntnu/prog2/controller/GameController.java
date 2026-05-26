@@ -67,6 +67,9 @@ public class GameController {
     exchange.advance();
   }
 
+  /**
+   * Method for selling all the owned shares.
+   */
   public void sellAllShares() {
     List<Share> shares = new ArrayList<>(player.getPortfolio().getShares());
     for (Share share : shares) {

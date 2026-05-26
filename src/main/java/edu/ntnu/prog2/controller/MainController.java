@@ -6,11 +6,10 @@ import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.service.Exchange;
 import edu.ntnu.prog2.view.MainView;
 import edu.ntnu.prog2.view.StockView;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-
 import java.util.List;
 import java.util.Optional;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 public class MainController {
 
