@@ -6,6 +6,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+/**
+ * View displayed when the game has ended.
+ *
+ * <p>This view presents a summary of the players performance
+ * and provides the option to start a new game or exit the game</p>
+ *
+ * @author Nicolai
+ */
 public class GameOverView extends VBox {
   private final Label playerNameLabel;
   private final Label weekLabel;
@@ -16,6 +24,10 @@ public class GameOverView extends VBox {
   private final Button playAgainBtn;
   private final Button exitBtn;
 
+  /**
+   * Creates a new GameOverView and initializes the user interface
+   * components used ro display the final game results.
+   */
   public GameOverView() {
     setSpacing(15);
     setPadding(new Insets(30));
@@ -53,7 +65,22 @@ public class GameOverView extends VBox {
     );
   }
 
-  public void setGameInfo(String playerName, int weeks, String money, String netWorth, String status) {
+  /**
+   * Updates the view with information about the completed game.
+   *
+   * @param playerName the name of the player
+   * @param weeks the number of weeks played
+   * @param money the players staring money
+   * @param netWorth the players final net worth
+   * @param status the players final trading status
+   */
+  public void setGameInfo(
+          String playerName,
+          int weeks,
+          String money,
+          String netWorth,
+          String status
+  ) {
     playerNameLabel.setText("Player Name: " + playerName);
     weekLabel.setText("Week: " + weeks);
     startMoneyLabel.setText("Start Money: " + money);
