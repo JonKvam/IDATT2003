@@ -11,6 +11,8 @@ import javafx.application.Platform;
  *
  * <p>This controller gives the {@link GameOverView} information
  * about the completed game and handles user interactions</p>
+ *
+ * @author Nicolai
  */
 public class GameOverController {
 
