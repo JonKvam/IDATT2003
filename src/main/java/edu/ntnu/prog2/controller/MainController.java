@@ -51,10 +51,16 @@ public class MainController {
       gameController.nextWeek();
     });
 
-    view.getEndGameBtn().setOnAction(event -> {endGame();});
+    view.getEndGameBtn().setOnAction(event -> {
+      endGame();
+    });
 
     view.getSearchField().textProperty().addListener((observable, oldValue, newValue) -> {
-      view.getFiltering().setOnAction(event -> {updateStockList();});
+      updateStockList();
+    });
+
+    view.getFiltering().setOnAction(event -> {
+      updateStockList();
     });
   }
 

@@ -21,6 +21,7 @@ public final class TransactionHeaderFactory {
 
     week.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
     stock.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
+    type.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
     quantity.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
     value.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
 
