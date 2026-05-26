@@ -4,6 +4,7 @@ import edu.ntnu.prog2.App;
 import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.service.Exchange;
+import edu.ntnu.prog2.view.InfoView;
 import edu.ntnu.prog2.view.MainView;
 import edu.ntnu.prog2.view.StockView;
 import java.util.List;
@@ -61,6 +62,16 @@ public class MainController {
     view.getFiltering().setOnAction(event -> {
       updateStockList();
     });
+
+    view.getInfoBtn().setOnAction(event -> {
+      showInfoWindow();
+    });
+  }
+
+  private void showInfoWindow() {
+    InfoView infoView = new InfoView();
+    new InfoController(infoView, app, gameController, player, exchange);
+    view.showInfoOverlay(infoView);
   }
 
   private void endGame() {
