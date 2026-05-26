@@ -39,23 +39,33 @@ public class WelcomeView extends VBox {
     headerLabel.getStyleClass().add("h1");
 
     nameLabel = new Label("Enter your name:");
+    nameLabel.getStyleClass().add("p");
     nameField = new TextField();
     nameField.setPromptText("Enter your name");
     nameField.setPrefWidth(400);
     nameField.setMaxWidth(400);
+    nameField.getStyleClass().add("input-field");
 
     startCapitalLabel = new Label("Enter your starting capital:");
+    startCapitalLabel.getStyleClass().add("p");
     startCapital = new TextField();
     startCapital.setPromptText("Enter your start capital");
     startCapital.setPrefWidth(400);
     startCapital.setMaxWidth(400);
+    startCapital.getStyleClass().add("input-field");
 
     chooseFileBtn = new  Button("Choose File");
+    chooseFileBtn.getStyleClass().add("button-big");
+
     useDefaultFileCheckBox = new CheckBox("Use default file");
+    useDefaultFileCheckBox.getStyleClass().add("check-box");
+
     selectedFileLabel = new  Label("No File selected");
+    selectedFileLabel.getStyleClass().add("p");
 
 
     startGameBtn = new Button("Start Game");
+    startGameBtn.getStyleClass().add("button-big");
 
     getChildren().addAll(
             headerLabel,

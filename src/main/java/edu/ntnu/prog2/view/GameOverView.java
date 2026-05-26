@@ -22,13 +22,25 @@ public class GameOverView extends VBox {
     setAlignment(Pos.CENTER);
 
     playerNameLabel = new Label();
+    playerNameLabel.getStyleClass().add("p");
+
     weekLabel = new Label();
+    weekLabel.getStyleClass().add("p");
+
     startMoneyLabel = new Label();
+    startMoneyLabel.getStyleClass().add("p");
+
     netWorthLabel = new Label();
+    netWorthLabel.getStyleClass().add("p");
+
     statusLabel = new Label();
+    statusLabel.getStyleClass().add("p");
 
     playAgainBtn = new Button("Play again");
+    playAgainBtn.getStyleClass().add("button-big");
+
     exitBtn = new Button("Exit");
+    exitBtn.getStyleClass().add("button-big");
 
     getChildren().addAll(
             playerNameLabel,

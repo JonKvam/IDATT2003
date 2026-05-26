@@ -10,12 +10,10 @@ import edu.ntnu.prog2.service.Exchange;
 import javafx.geometry.Insets;
 import java.math.RoundingMode;
 import java.util.function.Consumer;
-import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 
 public class MainView extends StackPane implements Observer {
@@ -52,16 +50,25 @@ public class MainView extends StackPane implements Observer {
     contentBox.setPadding(new Insets(30));
 
     exchangeBtn =  new Button(" Stock Exchange");
-    transactionBtn =  new Button(" Stock Transaction");
-    portfolioBtn =  new Button(" Stock Portfolio");
+    exchangeBtn.getStyleClass().add("button-big");
+
+    transactionBtn =  new Button("Transaction");
+    transactionBtn.getStyleClass().add("button-big");
+
+    portfolioBtn =  new Button("Portfolio");
+    portfolioBtn.getStyleClass().add("button-big");
 
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
-    headerLabel = new Label("Stock Market");
+    headerLabel = new Label("Stock Exchange");
     headerLabel.getStyleClass().add("h1");
+
     moneyLabel = new Label();
+    moneyLabel.getStyleClass().add("p");
+
     weekLabel = new Label();
+    weekLabel.getStyleClass().add("p");
 
     searchField = new TextField();
     searchField.setPromptText("search for stocks");
@@ -71,6 +78,10 @@ public class MainView extends StackPane implements Observer {
     filtering.setPromptText("Filter stocks");
     filtering.getItems().addAll("Alphabetical", "Highest price", "Lowest price");
     filtering.setValue("Alphabetical");
+    filtering.getStyleClass().add("filter-combo-box");
+
+    HBox searchFilteringBox = new HBox(20);
+    searchFilteringBox.getChildren().addAll(searchField, filtering);
 
     stockList = new ListView<>();
     stockList.setFixedCellSize(40);
@@ -79,6 +90,7 @@ public class MainView extends StackPane implements Observer {
     stockList.getItems().setAll(exchange.getAllStocks());
 
     HBox mainHeader = StockHeaderFactory.createHeader();
+    mainHeader.getStyleClass().add("p");
 
     bestPerformingStockList = new ListView<>();
     VBox bestBox = StockSectionFactory.createSection("Best Performing Stocks", bestPerformingStockList);
@@ -96,20 +108,28 @@ public class MainView extends StackPane implements Observer {
             .bind(performanceBox.widthProperty().divide(2).subtract(10));
 
     nextWeekBtn = new Button("Next Week");
+    nextWeekBtn.getStyleClass().add("button-big");
+
     endGameBtn = new Button("End Game");
+    endGameBtn.getStyleClass().add("button-big");
+
+    HBox bottomBox = new HBox(20);
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+
+    bottomBox.getChildren().addAll(nextWeekBtn, spacer, endGameBtn);
 
     contentBox.getChildren().addAll(
             topMenu,
             headerLabel,
             moneyLabel,
             weekLabel,
-            searchField,
-            filtering,
+            searchFilteringBox,
             mainHeader,
             stockList,
             performanceBox,
-            nextWeekBtn,
-            endGameBtn
+            bottomBox
     );
 
     overlayPane = new StackPane();
@@ -160,8 +180,8 @@ public class MainView extends StackPane implements Observer {
 
   public void showOverlay(StockView stockView) {
     overlayPane.getChildren().clear();
-    stockView.setMaxWidth(600);
-    stockView.setMaxHeight(600);
+    stockView.setMaxWidth(800);
+    stockView.setMaxHeight(700);
     overlayPane.getChildren().add(stockView);
     overlayPane.setVisible(true);
     stockView.getBackBtn().setOnAction(event -> overlayPane.setVisible(false));

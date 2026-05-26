@@ -23,8 +23,13 @@ public class TransactionView extends VBox {
     setPadding(new Insets(30));
 
     exchangeBtn =  new Button(" Stock Exchange");
-    transactionBtn =  new Button(" Stock Transaction");
-    portfolioBtn =  new Button(" Stock Portfolio");
+    exchangeBtn.getStyleClass().add("button-big");
+
+    transactionBtn =  new Button("Transaction");
+    transactionBtn.getStyleClass().add("button-big");
+
+    portfolioBtn =  new Button("Portfolio");
+    portfolioBtn.getStyleClass().add("button-big");
 
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
@@ -33,8 +38,13 @@ public class TransactionView extends VBox {
     headerLabel.getStyleClass().add("h1");
 
     moneyLabel = new Label();
+    moneyLabel.getStyleClass().add("p");
+
     netWorthLabel = new Label();
+    netWorthLabel.getStyleClass().add("p");
+
     weekLabel = new Label();
+    weekLabel.getStyleClass().add("p");
 
     transactionList = new ListView<>();
     transactionList.setPrefHeight(500);

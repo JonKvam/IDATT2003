@@ -42,28 +42,57 @@ public class StockView extends VBox {
     getStyleClass().add("stock-view");
 
     symbolLabel = new Label();
+    symbolLabel.getStyleClass().add("medium-text");
+
     companyLabel = new Label();
+    companyLabel.getStyleClass().add("medium-text");
+
     currentPriceLabel = new Label();
+    currentPriceLabel.getStyleClass().add("current-price");
+
     highestPriceLabel = new Label();
+    highestPriceLabel.getStyleClass().add("medium-text");
+
     lowestPriceLabel = new Label();
+    lowestPriceLabel.getStyleClass().add("medium-text");
 
     NumberAxis xAxis = new NumberAxis();
     xAxis.setLabel("Week");
+    xAxis.getStyleClass().add("small-text");
+
     yAxis = new NumberAxis();
     yAxis.setLabel("Price");
+    yAxis.getStyleClass().add("small-text");
 
     priceChart = ChartFactory.createChart(xAxis, yAxis);
 
     buyStock = new Label();
+    buyStock.getStyleClass().add("medium-text");
+
     totalCostLabel = new Label("Total cost: $0");
+    totalCostLabel.getStyleClass().add("medium-text");
+
     commissionLabel = new Label("Commission: $0");
+    commissionLabel.getStyleClass().add("medium-text");
+
     remainingMoneyLabel = new Label("Remaining balance: $0");
+    remainingMoneyLabel.getStyleClass().add("medium-text");
 
     increaseBtn = new Button("+");
+    increaseBtn.getStyleClass().add("light-button");
+
     decreaseBtn = new Button("-");
+    decreaseBtn.getStyleClass().add("light-button");
+
     maxBtn = new Button("Max");
+    maxBtn.getStyleClass().add("light-button");
+
     minBtn = new Button("Min");
+    minBtn.getStyleClass().add("light-button");
+
     quantityTextField = new TextField();
+    quantityTextField.getStyleClass().add("input-field");
+
     quantityTextField.setPromptText("Enter stock quantity");
 
     HBox quantityBox = QuantityControlFactory.createQuantityBox(
@@ -76,14 +105,17 @@ public class StockView extends VBox {
 
 
     buyBtn = new Button("Buy shares");
+    buyBtn.getStyleClass().add("light-button");
+
     backBtn = new Button("Back");
+    backBtn.getStyleClass().add("light-button");
 
     getChildren().addAll(
             symbolLabel,
             companyLabel,
-            currentPriceLabel,
             highestPriceLabel,
             lowestPriceLabel,
+            currentPriceLabel,
             priceChart,
             buyStock,
             quantityBox,

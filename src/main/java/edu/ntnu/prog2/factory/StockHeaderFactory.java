@@ -19,10 +19,19 @@ public final class StockHeaderFactory {
     HBox header = new HBox();
 
     Label symbol = new Label("Symbol");
+    symbol.getStyleClass().add("header-text");
+
     Label company = new Label("Company");
+    company.getStyleClass().add("header-text");
+
     Label price = new Label("Stock price");
+    price.getStyleClass().add("header-text");
+
     Label change = new Label("Price change");
+    change.getStyleClass().add("header-text");
+
     Label info = new Label("See stock info");
+    info.getStyleClass().add("header-text");
 
     symbol.prefWidthProperty().bind(header.widthProperty().multiply(SYMBOL_WIDTH));
     company.prefWidthProperty().bind(header.widthProperty().multiply(COMPANY_WIDTH));

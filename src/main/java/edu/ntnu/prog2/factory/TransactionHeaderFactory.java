@@ -14,10 +14,19 @@ public final class TransactionHeaderFactory {
     HBox header = new HBox();
 
     Label week = new Label("Week");
+    week.getStyleClass().add("header-text");
+
     Label stock = new Label("Stock");
+    stock.getStyleClass().add("header-text");
+
     Label type = new Label("Type");
+    type.getStyleClass().add("header-text");
+
     Label quantity = new Label("Quantity");
+    quantity.getStyleClass().add("header-text");
+
     Label value = new Label("Value");
+    value.getStyleClass().add("header-text");
 
     week.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));
     stock.prefWidthProperty().bind(header.widthProperty().multiply(COLUMN_WIDTH));

@@ -44,6 +44,7 @@ public final class PortfolioListFactory {
       }
 
       seeMoreBtn.setOnAction(e -> action.accept(share));
+      seeMoreBtn.getStyleClass().add("dark-button");
 
       HBox row = new HBox();
       row.setAlignment(Pos.CENTER_LEFT);
