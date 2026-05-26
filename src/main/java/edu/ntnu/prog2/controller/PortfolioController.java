@@ -35,7 +35,7 @@ public class PortfolioController {
     view.getMoneyLabel().setText("Money: $" + player.getMoney().setScale(2, RoundingMode.DOWN));
     view.getNetWorthLabel().setText("Net Worth: $" + player.getNetWorth().setScale(2, RoundingMode.DOWN));
     view.getWeekLabel().setText("Week: " + exchange.getWeek());
-
+    view.getStatusLabel().setText("Trading Status: " + player.getTradingStatus());
   }
 
   private void setupActions() {

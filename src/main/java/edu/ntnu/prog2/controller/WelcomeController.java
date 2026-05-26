@@ -107,7 +107,12 @@ public class WelcomeController {
   }
 
   private void loadDefaultFile() {
-    if (!welcomeView.getUseDefaultFileCheckBox().isSelected()) {
+    boolean useDefault = welcomeView.getUseDefaultFileCheckBox().isSelected();
+
+    welcomeView.getChooseFileBtn().setVisible(!useDefault);
+    welcomeView.getChooseFileBtn().setManaged(!useDefault);
+
+    if (!useDefault) {
       welcomeView.setSelectedFile(null);
       welcomeView.getSelectedFileLabel().setText("No file selected");
       return;

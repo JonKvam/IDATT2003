@@ -14,6 +14,8 @@ public class PortfolioView extends StackPane {
   private Label moneyLabel;
   private Label weekLabel;
   private Label netWorthLabel;
+  private Label headerLabel;
+  private Label status;
   private Button sellBtn;
   private Button backBtn;
   private TextField sellQuantityField;
@@ -35,9 +37,13 @@ public class PortfolioView extends StackPane {
 
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
+    headerLabel = new Label("Portfolio");
+    headerLabel.getStyleClass().add("h1");
+
     moneyLabel = new Label();
     netWorthLabel = new Label();
     weekLabel = new Label();
+    status = new Label();
 
     portfolioList = new ListView<>();
     portfolioList.setPrefHeight(300);
@@ -47,9 +53,11 @@ public class PortfolioView extends StackPane {
 
     VBox centerBox = new VBox(20);
     centerBox.getChildren().addAll(
+            headerLabel,
             moneyLabel,
             netWorthLabel,
             weekLabel,
+            status,
             listHeader,
             portfolioList
     );
@@ -79,12 +87,8 @@ public class PortfolioView extends StackPane {
     return weekLabel;
   }
 
-  public TextField getSellQuantityField() {
-    return sellQuantityField;
-  }
-
-  public Button getSellBtn() {
-    return sellBtn;
+  public Label getStatusLabel() {
+    return status;
   }
 
   public Button getExchangeBtn() {
@@ -93,10 +97,6 @@ public class PortfolioView extends StackPane {
 
   public Button getTransactionBtn() {
     return transactionBtn;
-  }
-
-  public Button getPortfolioBtn() {
-    return portfolioBtn;
   }
 
   public void setShareCellFactory(Consumer<Share> action) {

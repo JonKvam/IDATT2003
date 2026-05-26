@@ -13,6 +13,7 @@ public class TransactionView extends VBox {
   private final Label moneyLabel;
   private final Label netWorthLabel;
   private final Label weekLabel;
+  private final Label headerLabel;
   private final Button exchangeBtn;
   private final Button transactionBtn;
   private final Button portfolioBtn;
@@ -28,6 +29,9 @@ public class TransactionView extends VBox {
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
+    headerLabel = new Label("Transactions");
+    headerLabel.getStyleClass().add("h1");
+
     moneyLabel = new Label();
     netWorthLabel = new Label();
     weekLabel = new Label();
@@ -37,7 +41,15 @@ public class TransactionView extends VBox {
 
     HBox listHeader = TransactionHeaderFactory.createHeader();
 
-    getChildren().addAll(topMenu, moneyLabel, netWorthLabel, weekLabel, listHeader, transactionList);
+    getChildren().addAll(
+            topMenu,
+            headerLabel,
+            moneyLabel,
+            netWorthLabel,
+            weekLabel,
+            listHeader,
+            transactionList
+    );
   }
 
   public ListView<Transaction> getTransactionList() {

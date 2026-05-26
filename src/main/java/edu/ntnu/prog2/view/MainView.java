@@ -2,6 +2,7 @@ package edu.ntnu.prog2.view;
 
 import edu.ntnu.prog2.factory.StockHeaderFactory;
 import edu.ntnu.prog2.factory.StockListFactory;
+import edu.ntnu.prog2.factory.StockSectionFactory;
 import edu.ntnu.prog2.model.Player;
 import edu.ntnu.prog2.model.Stock;
 import edu.ntnu.prog2.observer.Observer;
@@ -22,6 +23,7 @@ public class MainView extends StackPane implements Observer {
   private final Exchange exchange;
   private Label moneyLabel;
   private Label weekLabel;
+  private Label headerLabel;
   private ListView<Stock> bestPerformingStockList;
   private ListView<Stock> worstPerformingStockList;
   private ListView<Stock> stockList;
@@ -56,6 +58,8 @@ public class MainView extends StackPane implements Observer {
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
+    headerLabel = new Label("Stock Market");
+    headerLabel.getStyleClass().add("h1");
     moneyLabel = new Label();
     weekLabel = new Label();
 
@@ -76,21 +80,11 @@ public class MainView extends StackPane implements Observer {
 
     HBox mainHeader = StockHeaderFactory.createHeader();
 
-    Label best = new Label("Best Performing Stocks");
-    best.getStyleClass().add("p");
     bestPerformingStockList = new ListView<>();
-    bestPerformingStockList.setFixedCellSize(40);
-    VBox bestBox = new VBox(10);
-    HBox bestHeader = StockHeaderFactory.createHeader();
-    bestBox.getChildren().addAll(best, bestHeader, bestPerformingStockList);
+    VBox bestBox = StockSectionFactory.createSection("Best Performing Stocks", bestPerformingStockList);
 
-    Label worst = new Label("Worst Performing Stocks");
-    worst.getStyleClass().add("p");
     worstPerformingStockList = new ListView<>();
-    worstPerformingStockList.setFixedCellSize(40);
-    VBox worstBox = new VBox(10);
-    HBox worstHeader = StockHeaderFactory.createHeader();
-    worstBox.getChildren().addAll(worst, worstHeader, worstPerformingStockList);
+    VBox worstBox = StockSectionFactory.createSection("Worst Performing Stocks", worstPerformingStockList);
 
     HBox performanceBox = new HBox(20);
     performanceBox.getChildren().addAll(bestBox, worstBox);
@@ -106,8 +100,9 @@ public class MainView extends StackPane implements Observer {
 
     contentBox.getChildren().addAll(
             topMenu,
-            weekLabel,
+            headerLabel,
             moneyLabel,
+            weekLabel,
             searchField,
             filtering,
             mainHeader,
