@@ -78,11 +78,9 @@ public abstract class Transaction {
 
   /**
    * Set-method to whether transaction is committed.
-   *
-   * @param committed takes in boolean value to change committed to
    */
-  protected void setCommitted(boolean committed) {
-    this.committed = committed;
+  protected void setCommitted() {
+    this.committed = true;
   }
 
   /**

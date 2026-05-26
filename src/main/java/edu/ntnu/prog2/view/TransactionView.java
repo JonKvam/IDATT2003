@@ -8,16 +8,26 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying the players transaction history.
+ *
+ * <p>This view presents information about the players current money,
+ * net worth and current week, with a list of completed transactions.</p>
+ *
+ * @author Nicolai
+ */
 public class TransactionView extends VBox {
   private final ListView<Transaction> transactionList;
   private final Label moneyLabel;
   private final Label netWorthLabel;
   private final Label weekLabel;
-  private final Label headerLabel;
   private final Button exchangeBtn;
   private final Button transactionBtn;
   private final Button portfolioBtn;
 
+  /**
+   * Creates a new transaction view and initializes all user interface components.
+   */
   public TransactionView() {
     setSpacing(10);
     setPadding(new Insets(30));
@@ -34,7 +44,7 @@ public class TransactionView extends VBox {
     HBox topMenu = new HBox(20);
     topMenu.getChildren().addAll(exchangeBtn, transactionBtn, portfolioBtn);
 
-    headerLabel = new Label("Transactions");
+    Label headerLabel = new Label("Transactions");
     headerLabel.getStyleClass().add("h1");
 
     moneyLabel = new Label();
@@ -90,6 +100,10 @@ public class TransactionView extends VBox {
     return portfolioBtn;
   }
 
+  /**
+   * Initializes the transaction list with a custom cell factory
+   * used to display transactions.
+   */
   public void initializeTransactionList() {
     transactionList.setCellFactory(
             TransactionListFactory.createCellFactory()

@@ -7,11 +7,21 @@ import edu.ntnu.prog2.service.Exchange;
 import edu.ntnu.prog2.view.InfoView;
 import edu.ntnu.prog2.view.MainView;
 import edu.ntnu.prog2.view.StockView;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
+/**
+ * Controller responsible for handling the main view.
+ *
+ * <p>This controller gives the {@link MainView} information
+ *  about the available stocks, handling search and filtering,
+ *  managing navigation and opening overlay windows</p>
+ *
+ * @author Nicolai
+ */
 public class MainController {
 
   private final MainView view;
@@ -20,6 +30,15 @@ public class MainController {
   private final Exchange exchange;
   private final App app;
 
+  /**
+   * Constructor for MainController.
+   *
+   * @param view the MainView
+   * @param gameController the controller used for game actions
+   * @param player the player to commit actions
+   * @param exchange exchange for which actions occur
+   * @param app the application used for navigating between views
+   */
   public MainController(
           MainView view,
           GameController gameController,
@@ -39,33 +58,33 @@ public class MainController {
   }
 
   private void setupActions() {
-    view.getPortfolioBtn().setOnAction(event -> {
-      app.switchToPortfolioView(gameController, player, exchange);
-    });
+    view.getPortfolioBtn().setOnAction(
+            event -> app.switchToPortfolioView(gameController, player, exchange)
+    );
 
-    view.getTransactionBtn().setOnAction(event -> {
-      app.switchToTransactionView(gameController, player, exchange);
-    });
+    view.getTransactionBtn().setOnAction(
+            event -> app.switchToTransactionView(gameController, player, exchange)
+    );
 
-    view.getNextWeekBtn().setOnAction(event -> {
-      gameController.nextWeek();
-    });
+    view.getNextWeekBtn().setOnAction(
+            event -> gameController.nextWeek()
+    );
 
-    view.getEndGameBtn().setOnAction(event -> {
-      endGame();
-    });
+    view.getEndGameBtn().setOnAction(
+            event -> endGame()
+    );
 
-    view.getSearchField().textProperty().addListener((observable, oldValue, newValue) -> {
-      updateStockList();
-    });
+    view.getSearchField().textProperty().addListener(
+            (observable, oldValue, newValue) -> updateStockList()
+    );
 
-    view.getFiltering().setOnAction(event -> {
-      updateStockList();
-    });
+    view.getFiltering().setOnAction(
+            event -> updateStockList()
+    );
 
-    view.getInfoBtn().setOnAction(event -> {
-      showInfoWindow();
-    });
+    view.getInfoBtn().setOnAction(
+            event -> showInfoWindow()
+    );
   }
 
   private void showInfoWindow() {
@@ -78,7 +97,9 @@ public class MainController {
     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
     alert.setTitle("End game");
     alert.setHeaderText("Are you sure you want to end the game?");
-    alert.setContentText("All shares will be sold at the current market price and the game will end");
+    alert.setContentText(
+            "All shares will be sold at the current market price and the game will end"
+    );
     Optional<ButtonType> result = alert.showAndWait();
 
     if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -97,9 +118,9 @@ public class MainController {
     }
 
     switch (view.getFiltering().getValue()) {
-      case "Highest price" -> stocks.sort((stock1, stock2) -> stock2.getSalesPrice().compareTo(stock1.getSalesPrice()));
-      case "Lowest price" -> stocks.sort((stock1, stock2) -> stock1.getSalesPrice().compareTo(stock2.getSalesPrice()));
-      default -> stocks.sort((stock1, stock2) -> stock1.getSymbol().compareTo(stock2.getSymbol()));
+      case "Highest price" -> stocks.sort(Comparator.comparing(Stock::getSalesPrice).reversed());
+      case "Lowest price" -> stocks.sort(Comparator.comparing(Stock::getSalesPrice));
+      default -> stocks.sort(Comparator.comparing(Stock::getSymbol));
     }
 
     view.getStockList().getItems().setAll(stocks);

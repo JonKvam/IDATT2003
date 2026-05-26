@@ -9,13 +9,30 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 
+/**
+ * Factory class for creating custom transaction list cells.
+ *
+ * <p>This factory provides a cell factory for displaying transaction objects
+ * in a list view.Each transaction is shown as a row
+ * containing information about the transaction</p>
+ *
+ * @author Nicolai
+ */
 public final class TransactionListFactory {
 
   private static final double COLUMN_WIDTH = 0.20;
 
+  /**
+   * Private constructor to prevent instantiation of this utility class.
+   */
   private TransactionListFactory() {
   }
 
+  /**
+   * Creates a cell factory for displaying transactions in a list view.
+   *
+   * @return a callback that creates custom transaction cells
+   */
   public static Callback<ListView<Transaction>, ListCell<Transaction>> createCellFactory() {
     return list -> new TransactionCell();
   }

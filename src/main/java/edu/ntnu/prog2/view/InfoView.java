@@ -6,9 +6,20 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying information about the game.
+ *
+ * <p>This view presents instructions and tips about how to
+ * play the game</p>
+ *
+ * @author Nicolai
+ */
 public class InfoView extends VBox {
   private final Button closeBtn;
 
+  /**
+   * Creates a new information view containing game instructions adn tips.
+   */
   public InfoView() {
     setSpacing(10);
     setPadding(new Insets(30));

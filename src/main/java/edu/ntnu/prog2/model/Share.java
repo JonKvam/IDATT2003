@@ -24,9 +24,9 @@ public class Share {
    * @param purchasePrice value of stock
    */
   public Share(Stock stock, BigDecimal quantity, BigDecimal purchasePrice) {
-      this.stock = stock;
-      this.quantity = quantity;
-      this.purchasePrice = purchasePrice;
+    this.stock = stock;
+    this.quantity = quantity;
+    this.purchasePrice = purchasePrice;
   }
 
   /**

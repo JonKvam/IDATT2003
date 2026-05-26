@@ -1,16 +1,33 @@
 package edu.ntnu.prog2.util;
 
+import java.math.BigDecimal;
+import java.util.List;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 
-import java.math.BigDecimal;
-import java.util.List;
-
+/**
+ * Utility class for updating and configuring stock price chart.
+ *
+ * <p>This class contains methods for displaying historical stock prices
+ * in a line chart</p>
+ *
+ * @author Nicolai
+ */
 public final class PriceChartUtil {
 
   private PriceChartUtil() {}
 
+  /**
+   * Utility class for updating and configuring stock price charts.
+   *
+   * @param chart the chart to update
+   * @param yAxis the y-axis of the chart
+   * @param seriesName the name of the data series
+   * @param prices the historical stock prices to display
+   * @param min the lowest stock price in the series
+   * @param max the highest stock price in the series
+   */
   public static void updateChart(
           LineChart<Number, Number> chart,
           NumberAxis yAxis,

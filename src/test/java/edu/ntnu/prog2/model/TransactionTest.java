@@ -21,7 +21,7 @@ class TransactionTest {
     @Override
     public void commit(Player player) {
       validateCommit(player);
-      setCommitted(true);
+      setCommitted();
     }
   }
 

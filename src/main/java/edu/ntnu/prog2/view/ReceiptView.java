@@ -6,6 +6,15 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
+/**
+ * View responsible for displaying transaction receipts.
+ *
+ * <p>This view presents information about completed stock transaction,
+ * including transaction type, week, quantity, symbol, price,
+ * commission, total value or cost, and profit if it is a sale</p>
+ *
+ * @author Nicolai
+ */
 public class ReceiptView extends VBox {
   private final Label transactionTypeLabel;
   private final Label quantityLabel;
@@ -15,9 +24,11 @@ public class ReceiptView extends VBox {
   private final Label commissionLabel;
   private final Label totalLabel;
   private final Label profitLabel;
-
   private final Button closeBtn;
 
+  /**
+   * Constructs a new ReceiptView and initializes all user interface components.
+   */
   public ReceiptView() {
     setSpacing(10);
     setPadding(new Insets(30));
