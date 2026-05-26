@@ -23,6 +23,11 @@ class TransactionTest {
       validateCommit(player);
       setCommitted();
     }
+
+    @Override
+    public String getTransactionType() {
+      return "TEST";
+    }
   }
 
   private static class StubTransactionCalculator implements TransactionCalculator {

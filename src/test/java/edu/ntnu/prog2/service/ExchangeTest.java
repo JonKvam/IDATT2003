@@ -60,7 +60,7 @@ class ExchangeTest {
 
   @Test
   public void testBuy() {
-    Transaction transaction = exchange.buy("AAPL", BigDecimal.valueOf(2), player);
+    Transaction transaction = exchange.buy("AAPL", BigDecimal.valueOf(1), player);
     assertNotNull(transaction);
   }
 

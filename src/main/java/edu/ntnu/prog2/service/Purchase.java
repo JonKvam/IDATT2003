@@ -32,6 +32,7 @@ public class Purchase extends Transaction {
   @Override
   public void commit(Player player) {
     validateCommit(player);
+    setCommitted();
     player.withdrawMoney(calculator.calculateTotal());
     player.getPortfolio().addShare(getShare());
     player.getTransactionArchive().addTransaction(this);

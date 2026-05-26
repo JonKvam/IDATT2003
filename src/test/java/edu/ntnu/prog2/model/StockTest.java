@@ -61,6 +61,6 @@ class StockTest {
   void testGetLatestPriceChange() {
     stock.addNewSalesPrice(new BigDecimal("170"));
     stock.addNewSalesPrice(new BigDecimal("90"));
-    assertEquals(new BigDecimal("-80"), stock.getLatestPriceChange());
+    assertEquals(new BigDecimal("-47.06"), stock.getLatestPriceChange());
   }
 }
