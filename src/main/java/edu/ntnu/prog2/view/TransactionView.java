@@ -1,6 +1,6 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.factory.TransactionHeaderFactory;
+import edu.ntnu.prog2.factory.HeaderFactory;
 import edu.ntnu.prog2.factory.TransactionListFactory;
 import edu.ntnu.prog2.model.Transaction;
 import javafx.geometry.Insets;
@@ -59,7 +59,16 @@ public class TransactionView extends VBox {
     transactionList = new ListView<>();
     transactionList.setPrefHeight(500);
 
-    HBox listHeader = TransactionHeaderFactory.createHeader();
+    HBox listHeader = HeaderFactory.createHeader(
+            new String[] {
+                "Week",
+                "Stock",
+                "Type",
+                "Quantity",
+                "Value"
+            },
+            new double[] {0.20, 0.20, 0.20, 0.20, 0.20}
+    );
 
     getChildren().addAll(
             topMenu,
