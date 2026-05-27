@@ -15,14 +15,10 @@ The project is developed in Java with JavaFX as a GUI-framework.
 
 ## How to run the application
 
-`
-mvn javafx:run
-`
+Run the application by writing this `mvn javafx:run` in the terminal
 ## How to run the tests
 
-`
-mvn test
-`
+Run the tests by writing this `mvn test` in the terminal
 
 ## Functionality
 
@@ -36,7 +32,7 @@ mvn test
 - Net worth of the portefolio
 - Playerstatus based on progression in the game
 
-### Sttistics
+### Statistics
 - The current weeksbest and worst performing stocks
 - Historical prices
 - Highest and lowest price
