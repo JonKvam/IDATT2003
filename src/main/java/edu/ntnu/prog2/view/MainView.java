@@ -1,6 +1,6 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.factory.StockHeaderFactory;
+import edu.ntnu.prog2.factory.HeaderFactory;
 import edu.ntnu.prog2.factory.StockListFactory;
 import edu.ntnu.prog2.factory.StockSectionFactory;
 import edu.ntnu.prog2.model.Player;
@@ -111,13 +111,22 @@ public class MainView extends StackPane implements Observer {
     VBox.setVgrow(stockList, Priority.ALWAYS);
     stockList.getItems().setAll(exchange.getAllStocks());
 
-    HBox mainHeader = StockHeaderFactory.createHeader();
+    HBox mainHeader = HeaderFactory.createHeaderWithSpacer(
+            new String[] {
+                "Symbol",
+                "Company",
+                "Stock price",
+                "Price change"
+            },
+            new double[] {0.15, 0.30, 0.20, 0.20},
+            "See stock info"
+    );
     mainHeader.getStyleClass().add("p");
 
     bestPerformingStockList = new ListView<>();
     VBox bestBox = StockSectionFactory.createSection(
-            "Best Performing Stocks", bestPerformingStockList)
-            ;
+            "Best Performing Stocks", bestPerformingStockList
+    );
 
     worstPerformingStockList = new ListView<>();
     VBox worstBox = StockSectionFactory.createSection(

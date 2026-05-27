@@ -32,7 +32,19 @@ public final class StockSectionFactory {
     heading.getStyleClass().add("p");
     listView.setFixedCellSize(40);
     VBox section = new VBox(10);
-    section.getChildren().addAll(heading, StockHeaderFactory.createHeader(), listView);
+    section.getChildren()
+            .addAll(heading,
+            HeaderFactory.createHeaderWithSpacer(
+                    new String[] {
+                        "Symbol",
+                        "Company",
+                        "Stock price",
+                        "Price change"
+                    },
+                    new double[] {0.15, 0.30, 0.20, 0.20},
+                    "See stock info"),
+            listView
+    );
     return section;
   }
 }
