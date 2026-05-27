@@ -1,6 +1,6 @@
 package edu.ntnu.prog2.view;
 
-import edu.ntnu.prog2.factory.PortfolioHeaderFactory;
+import edu.ntnu.prog2.factory.HeaderFactory;
 import edu.ntnu.prog2.factory.PortfolioListFactory;
 import edu.ntnu.prog2.model.Share;
 import java.util.function.Consumer;
@@ -71,7 +71,16 @@ public class PortfolioView extends StackPane {
     portfolioList.setPrefHeight(300);
     portfolioList.setPrefWidth(500);
 
-    HBox listHeader = PortfolioHeaderFactory.createHeader();
+    HBox listHeader = HeaderFactory.createHeaderWithSpacer(
+            new String[] {
+                "Stock",
+                "Quantity",
+                "Buy price",
+                "Current price"
+            },
+            new double[] {0.20, 0.20, 0.20, 0.20},
+            "See stock info"
+    );
 
     VBox centerBox = new VBox(20);
     centerBox.getChildren().addAll(
