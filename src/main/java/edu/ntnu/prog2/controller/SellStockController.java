@@ -25,6 +25,7 @@ import javafx.scene.control.Alert;
 public class SellStockController {
   private final SellStockView sellStockView;
   private final PortfolioView portfolioView;
+  private final PortfolioController portfolioController;
   private final Share share;
   private final Player player;
   private final Exchange exchange;
@@ -43,6 +44,7 @@ public class SellStockController {
    * @param app the application used for navigating between views
    */
   public SellStockController(
+          PortfolioController portfolioController,
           PortfolioView portfolioView,
           SellStockView view,
           Share share,
@@ -50,6 +52,7 @@ public class SellStockController {
           Exchange exchange,
           GameController gameController,
           App app) {
+    this.portfolioController = portfolioController;
     this.portfolioView = portfolioView;
     this.sellStockView = view;
     this.share = share;
@@ -91,6 +94,7 @@ public class SellStockController {
       BigDecimal profit = netValue.subtract(purchaseValue);
 
       gameController.sellShare(soldShare);
+      portfolioController.refreshPortfolio();
       ReceiptData receiptData =
               ReceiptFactory.createSaleReceipt(
                       soldShare,
