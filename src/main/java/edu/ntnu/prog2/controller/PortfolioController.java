@@ -75,6 +75,7 @@ public class PortfolioController {
     SellStockView sellView = new SellStockView();
     sellView.setShareInfo(share);
     new SellStockController(
+            this,
             view,
             sellView,
             share,
@@ -84,5 +85,18 @@ public class PortfolioController {
             app
     );
     view.showOverlay(sellView);
+  }
+
+  /**
+   * Method for refreshing the portfolio view.
+   */
+  public void refreshPortfolio() {
+    view.getPortfolioList().getItems().setAll(player.getPortfolio().getShares());
+
+    view.getMoneyLabel().setText("Money: $" + player.getMoney().setScale(2, RoundingMode.DOWN));
+    view.getNetWorthLabel().setText(
+            "Net Worth: $" + player.getNetWorth().setScale(2, RoundingMode.DOWN)
+    );
+    view.getStatusLabel().setText("Trading Status: " + player.getTradingStatus());
   }
 }
