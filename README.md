@@ -15,12 +15,12 @@ The project is developed in Java with JavaFX as a GUI-framework.
 
 ## How to run the application
 
-`bash
+`
 mvn javafx:run
 `
 ## How to run the tests
 
-`bash
+`
 mvn test
 `
 
